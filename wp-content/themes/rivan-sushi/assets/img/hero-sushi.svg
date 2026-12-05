@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a3a24"/>
+      <stop offset="100%" stop-color="#1d1510"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <ellipse cx="520" cy="270" rx="210" ry="120" fill="#2f2117" opacity=".55"/>
+  <g transform="translate(360 180)">
+    <rect x="0" y="40" width="220" height="70" rx="35" fill="#f2e6d4"/>
+    <rect x="18" y="52" width="184" height="46" rx="23" fill="#d4553a"/>
+    <rect x="40" y="58" width="40" height="34" rx="8" fill="#1f6b4a"/>
+    <rect x="95" y="58" width="40" height="34" rx="8" fill="#f0c27a"/>
+    <rect x="150" y="58" width="40" height="34" rx="8" fill="#8b3a2a"/>
+  </g>
+  <g transform="translate(430 250)">
+    <rect x="0" y="40" width="180" height="58" rx="29" fill="#efe2cf"/>
+    <rect x="14" y="50" width="152" height="38" rx="19" fill="#c44732"/>
+    <circle cx="50" cy="69" r="10" fill="#214f38"/>
+    <circle cx="90" cy="69" r="10" fill="#e8b86a"/>
+    <circle cx="130" cy="69" r="10" fill="#6e2b22"/>
+  </g>
+  <circle cx="620" cy="160" r="36" fill="#e07828" opacity=".35"/>
+  <circle cx="680" cy="320" r="22" fill="#f2e6d4" opacity=".25"/>
+</svg>

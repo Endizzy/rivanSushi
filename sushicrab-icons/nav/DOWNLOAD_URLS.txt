@@ -1,0 +1,18 @@
+﻿# SushiCrab nav category icons (full size PNG)
+# Source: https://sushicrab.lv/veikals-sushi/
+
+AKCIJA	https://sushicrab.lv/wp-content/uploads/2026/09/akcijas_icon.png
+PUSDIENAM	https://sushicrab.lv/wp-content/uploads/2026/09/pusdienu_icon.png
+SILTIE	https://sushicrab.lv/wp-content/uploads/2026/09/karstie_icon.png
+SETI	https://sushicrab.lv/wp-content/uploads/2026/09/seti_icon.png
+MINI SETI	https://sushicrab.lv/wp-content/uploads/2026/09/mini_icon.png
+ROLLI	https://sushicrab.lv/wp-content/uploads/2026/09/rolli_icon.png
+MAKI	https://sushicrab.lv/wp-content/uploads/2026/09/maki_icon.png
+ZUPAS	https://sushicrab.lv/wp-content/uploads/2026/09/zupas_icon.psd_.png
+UZKODAS	https://sushicrab.lv/wp-content/uploads/2026/09/uzkodas_icon.png
+NIGIRI	https://sushicrab.lv/wp-content/uploads/2026/09/nigiri_icon.png
+DZERIENI	https://sushicrab.lv/wp-content/uploads/2026/09/dzerieni_icon.png
+PIEDEVAS	https://sushicrab.lv/wp-content/uploads/2026/09/piedevas_icon.png
+PIEGADE	https://sushicrab.lv/wp-content/uploads/2026/09/piegade_icon.png
+KONTAKTI	https://sushicrab.lv/wp-content/uploads/2026/09/kontakti_icon.png
+GROZS	https://sushicrab.lv/wp-content/uploads/2026/09/grozs_icon.png

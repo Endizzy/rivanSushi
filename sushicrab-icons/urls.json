@@ -1,0 +1,57 @@
+﻿[
+    {
+        "name":  "DZĒRIENI",
+        "slug":  "dzerieni",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/drinks.png"
+    },
+    {
+        "name":  "MAKI",
+        "slug":  "klasiskie-rolli",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/klasiskie_category.png"
+    },
+    {
+        "name":  "MINI SETI",
+        "slug":  "mini-komplekti",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/MINI_category.png"
+    },
+    {
+        "name":  "NIGIRI",
+        "slug":  "nigiri",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/nigiri_category.png"
+    },
+    {
+        "name":  "PIEDEVAS",
+        "slug":  "papildus-piedevas",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/piedevas_category.png"
+    },
+    {
+        "name":  "PUSDIENĀM",
+        "slug":  "lunch",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/pusdienam_kategorijas.png"
+    },
+    {
+        "name":  "ROLLI",
+        "slug":  "tradicionalie-rolli",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/tradicionalie.png"
+    },
+    {
+        "name":  "SETI",
+        "slug":  "sushikomplekti",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/seti_category.png"
+    },
+    {
+        "name":  "SILTIE",
+        "slug":  "siltierolli",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/siltie_category.png"
+    },
+    {
+        "name":  "UZKODAS",
+        "slug":  "uzkodas",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/uzkodas_category.png"
+    },
+    {
+        "name":  "ZUPAS",
+        "slug":  "zupas",
+        "image":  "https://sushicrab.lv/wp-content/uploads/2026/10/kategorijas_zupas.png"
+    }
+]

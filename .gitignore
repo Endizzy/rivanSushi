@@ -1,0 +1,23 @@
+# WordPress core & uploads (keep theme only tracked when using Docker volume)
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup*/
+wp-content/ai1wm-backups/
+wp-content/plugins/*
+!wp-content/plugins/.gitkeep
+wp-content/mu-plugins/*
+!wp-content/mu-plugins/.gitkeep
+
+# Dependencies / build
+node_modules/
+**/node_modules/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+.env
+.env.local
