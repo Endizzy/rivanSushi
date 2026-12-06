@@ -136,4 +136,78 @@
   document.querySelectorAll(".rivan-card, .products > li").forEach((el, i) => {
     el.style.animationDelay = `${Math.min(i * 0.05, 0.4)}s`;
   });
+
+  // Hero banner carousel.
+  document.querySelectorAll("[data-rivan-hero-carousel]").forEach((root) => {
+    const slides = [...root.querySelectorAll("[data-rivan-hero-slide]")];
+    if (slides.length < 2) return;
+
+    const dots = [...root.querySelectorAll("[data-rivan-hero-dot]")];
+    const prev = root.querySelector("[data-rivan-hero-prev]");
+    const next = root.querySelector("[data-rivan-hero-next]");
+    const intervalMs = 6000;
+    let index = Math.max(
+      0,
+      slides.findIndex((slide) => slide.classList.contains("is-active"))
+    );
+    let timer = null;
+
+    const show = (nextIndex) => {
+      index = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle("is-active", active);
+        slide.hidden = !active;
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+      dots.forEach((dot, i) => {
+        const active = i === index;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    };
+
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const start = () => {
+      stop();
+      timer = window.setInterval(() => show(index + 1), intervalMs);
+    };
+
+    prev?.addEventListener("click", () => {
+      show(index - 1);
+      start();
+    });
+    next?.addEventListener("click", () => {
+      show(index + 1);
+      start();
+    });
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const target = Number(dot.getAttribute("data-rivan-hero-dot"));
+        if (Number.isNaN(target)) return;
+        show(target);
+        start();
+      });
+    });
+
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", (event) => {
+      if (!root.contains(event.relatedTarget)) start();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    start();
+  });
 })();

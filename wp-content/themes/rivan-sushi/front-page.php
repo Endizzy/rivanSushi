@@ -10,21 +10,9 @@ declare(strict_types=1);
 get_header();
 
 use function Rivan\I18n\t;
-?>
 
-<section class="rivan-hero">
-	<div class="rivan-hero__copy">
-		<p class="rivan-hero__brand">Rivan Sushi</p>
-		<h1 class="rivan-hero__title"><?php echo esc_html(t('hero_title')); ?></h1>
-		<p class="rivan-hero__sub"><?php echo esc_html(t('hero_subtitle')); ?></p>
-		<?php if (function_exists('wc_get_page_id')) : ?>
-			<a class="rivan-btn rivan-btn--primary" href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>">
-				<?php echo esc_html(t('all_products')); ?>
-			</a>
-		<?php endif; ?>
-	</div>
-	<div class="rivan-hero__visual" role="img" aria-label="Rivan Sushi"></div>
-</section>
+\Rivan\Banners\render_carousel();
+?>
 
 <section class="rivan-section rivan-section--products">
 	<div class="rivan-container">
