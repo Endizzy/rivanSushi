@@ -143,14 +143,17 @@
     if (slides.length < 2) return;
 
     const dots = [...root.querySelectorAll("[data-rivan-hero-dot]")];
-    const prev = root.querySelector("[data-rivan-hero-prev]");
-    const next = root.querySelector("[data-rivan-hero-next]");
     const intervalMs = 6000;
+    const swipeThreshold = 40;
     let index = Math.max(
       0,
       slides.findIndex((slide) => slide.classList.contains("is-active"))
     );
     let timer = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchDeltaX = 0;
+    let swiping = false;
 
     const show = (nextIndex) => {
       index = (nextIndex + slides.length) % slides.length;
@@ -179,14 +182,6 @@
       timer = window.setInterval(() => show(index + 1), intervalMs);
     };
 
-    prev?.addEventListener("click", () => {
-      show(index - 1);
-      start();
-    });
-    next?.addEventListener("click", () => {
-      show(index + 1);
-      start();
-    });
     dots.forEach((dot) => {
       dot.addEventListener("click", () => {
         const target = Number(dot.getAttribute("data-rivan-hero-dot"));
@@ -194,6 +189,56 @@
         show(target);
         start();
       });
+    });
+
+    root.addEventListener(
+      "touchstart",
+      (event) => {
+        if (event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        touchDeltaX = 0;
+        swiping = true;
+        stop();
+      },
+      { passive: true }
+    );
+
+    root.addEventListener(
+      "touchmove",
+      (event) => {
+        if (!swiping || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        touchDeltaX = touch.clientX - touchStartX;
+        const touchDeltaY = touch.clientY - touchStartY;
+        // Ignore mostly-vertical scrolls.
+        if (Math.abs(touchDeltaY) > Math.abs(touchDeltaX)) {
+          swiping = false;
+        }
+      },
+      { passive: true }
+    );
+
+    root.addEventListener(
+      "touchend",
+      () => {
+        if (!swiping) {
+          start();
+          return;
+        }
+        swiping = false;
+        if (Math.abs(touchDeltaX) >= swipeThreshold) {
+          show(touchDeltaX < 0 ? index + 1 : index - 1);
+        }
+        start();
+      },
+      { passive: true }
+    );
+
+    root.addEventListener("touchcancel", () => {
+      swiping = false;
+      start();
     });
 
     root.addEventListener("mouseenter", stop);

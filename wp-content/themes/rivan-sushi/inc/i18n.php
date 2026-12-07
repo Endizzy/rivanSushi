@@ -18,14 +18,15 @@ const LANGS = ['lv', 'ru', 'en'];
 const DEFAULT_LANG = 'lv';
 const COOKIE = 'rivan_lang';
 
-/** @var array<string, array<string, string>>|null */
-$null_strings = null;
-
 function bootstrap(): void {
-	add_action('plugins_loaded', __NAMESPACE__ . '\\boot_lang_from_uri', 1);
+	// Theme loads after plugins_loaded — run immediately so language is known
+	// before WP/WooCommerce parse the request.
+	boot_lang_from_uri();
+
 	add_action('init', __NAMESPACE__ . '\\add_rewrite_rules', 5);
+	add_action('init', __NAMESPACE__ . '\\maybe_flush_rewrites', 20);
 	add_filter('query_vars', __NAMESPACE__ . '\\query_vars');
-	add_filter('request', __NAMESPACE__ . '\\strip_lang_from_request');
+	add_filter('request', __NAMESPACE__ . '\\inject_lang_query_var');
 	add_filter('home_url', __NAMESPACE__ . '\\filter_home_url', 10, 4);
 	add_action('wp_head', __NAMESPACE__ . '\\output_hreflang', 2);
 	add_action('after_switch_theme', __NAMESPACE__ . '\\flush_rewrites');
@@ -41,9 +42,6 @@ function lang_labels(): array {
 		'en' => 'English',
 	];
 }
-
-/** @var string|null */
-$GLOBALS['rivan_current_lang'] = $GLOBALS['rivan_current_lang'] ?? null;
 
 function current_lang(): string {
 	if (!empty($GLOBALS['rivan_current_lang']) && in_array($GLOBALS['rivan_current_lang'], LANGS, true)) {
@@ -85,18 +83,30 @@ function set_lang(string $lang): void {
 }
 
 /**
- * Early URI detection so language is known before template load.
+ * Detect /ru|/en from the URL, set language, and strip the prefix so
+ * WordPress + WooCommerce resolve the page as usual.
  */
 function boot_lang_from_uri(): void {
 	$uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '/';
 	$path = (string) parse_url($uri, PHP_URL_PATH);
+	$query = parse_url($uri, PHP_URL_QUERY);
+
 	$home_path = (string) parse_url((string) get_option('home'), PHP_URL_PATH);
-	if ($home_path && $home_path !== '/' && str_starts_with($path, rtrim($home_path, '/'))) {
-		$path = substr($path, strlen(rtrim($home_path, '/'))) ?: '/';
+	$home_path = $home_path !== '' ? rtrim($home_path, '/') : '';
+
+	$relative = $path;
+	if ($home_path !== '' && $home_path !== '/' && str_starts_with($path, $home_path)) {
+		$relative = substr($path, strlen($home_path)) ?: '/';
+	}
+	if ($relative === '' || $relative[0] !== '/') {
+		$relative = '/' . ltrim($relative, '/');
 	}
 
-	if (preg_match('#^/(ru|en)(/|$)#', $path, $m)) {
+	if (preg_match('#^/(ru|en)(/.*)?$#', $relative, $m)) {
 		set_lang($m[1]);
+		$rest = isset($m[2]) && $m[2] !== '' ? $m[2] : '/';
+		$new_path = ($home_path !== '' ? $home_path : '') . $rest;
+		$_SERVER['REQUEST_URI'] = $new_path . ($query ? '?' . $query : '');
 		return;
 	}
 
@@ -104,26 +114,27 @@ function boot_lang_from_uri(): void {
 }
 
 /**
- * Remove /ru|/en prefix from WP request matching.
+ * Keep rivan_lang in the main query without overwriting a detected language.
  *
  * @param array<string, mixed> $query_vars
  * @return array<string, mixed>
  */
-function strip_lang_from_request(array $query_vars): array {
-	$lang = current_lang();
-	$query_vars['rivan_lang'] = $lang;
-
-	if (empty($query_vars['pagename']) || !is_string($query_vars['pagename'])) {
-		return $query_vars;
-	}
-
-	$query_vars['pagename'] = preg_replace('#^(ru|en)/#', '', $query_vars['pagename']) ?: $query_vars['pagename'];
+function inject_lang_query_var(array $query_vars): array {
+	$query_vars['rivan_lang'] = current_lang();
 	return $query_vars;
 }
 
 function flush_rewrites(): void {
 	add_rewrite_rules();
-	flush_rewrite_rules();
+	flush_rewrite_rules(false);
+	update_option('rivan_i18n_rewrite_ver', RIVAN_THEME_VERSION, false);
+}
+
+function maybe_flush_rewrites(): void {
+	if ((string) get_option('rivan_i18n_rewrite_ver') === RIVAN_THEME_VERSION) {
+		return;
+	}
+	flush_rewrites();
 }
 
 /**
@@ -135,6 +146,9 @@ function query_vars(array $vars): array {
 	return $vars;
 }
 
+/**
+ * Fallback rewrite rules (URI stripping is the primary mechanism).
+ */
 function add_rewrite_rules(): void {
 	foreach (['ru', 'en'] as $lang) {
 		add_rewrite_rule(
@@ -159,7 +173,6 @@ function add_rewrite_rules(): void {
  * @param int|null    $blog_id
  */
 function filter_home_url(string $url, string $path, $scheme, $blog_id): string {
-	// Avoid recursion / admin / REST noise.
 	if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
 		return $url;
 	}
@@ -179,7 +192,6 @@ function filter_home_url(string $url, string $path, $scheme, $blog_id): string {
 		$rest = '';
 	}
 
-	// Already prefixed.
 	if (preg_match('#^/(ru|en)(/|$)#', $rest)) {
 		return $url;
 	}
@@ -223,23 +235,28 @@ function catalog(): array {
  */
 function switch_url(string $target): string {
 	$target = in_array($target, LANGS, true) ? $target : DEFAULT_LANG;
-	$home = untrailingslashit(home_url('/'));
-	// Strip current language prefix from "real" home for building.
 	$base = untrailingslashit(get_option('home'));
 
-	$request = trim((string) get_query_var('pagename'), '/');
-	if ($request === '' && !empty($GLOBALS['wp']->request)) {
-		$request = (string) $GLOBALS['wp']->request;
-		$request = preg_replace('#^(ru|en)/#', '', $request) ?: $request;
+	$uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '/';
+	$path = (string) parse_url($uri, PHP_URL_PATH);
+	$home_path = (string) parse_url((string) get_option('home'), PHP_URL_PATH);
+	$home_path = $home_path !== '' ? rtrim($home_path, '/') : '';
+
+	if ($home_path !== '' && $home_path !== '/' && str_starts_with($path, $home_path)) {
+		$path = substr($path, strlen($home_path)) ?: '/';
 	}
 
-	$path = $request !== '' ? '/' . $request . '/' : '/';
+	// REQUEST_URI is already stripped of /ru|/en by boot_lang_from_uri.
+	$path = '/' . trim($path, '/');
+	if ($path !== '/') {
+		$path .= '/';
+	}
 
 	if ($target === DEFAULT_LANG) {
-		return $base . $path;
+		return $base . ($path === '/' ? '/' : $path);
 	}
 
-	return $base . '/' . $target . $path;
+	return $base . '/' . $target . ($path === '/' ? '/' : $path);
 }
 
 function output_hreflang(): void {
@@ -249,6 +266,13 @@ function output_hreflang(): void {
 	if (is_singular()) {
 		$path = wp_make_link_relative(get_permalink()) ?: '/';
 		$path = preg_replace('#^/(ru|en)#', '', $path) ?: $path;
+	} elseif (function_exists('is_product_taxonomy') && is_product_taxonomy()) {
+		$term = get_queried_object();
+		if ($term instanceof \WP_Term) {
+			$link = get_term_link($term);
+			$path = !is_wp_error($link) ? (wp_make_link_relative($link) ?: '/') : '/';
+			$path = preg_replace('#^/(ru|en)#', '', $path) ?: $path;
+		}
 	} elseif (function_exists('is_shop') && is_shop()) {
 		$shop_id = (int) wc_get_page_id('shop');
 		$path = $shop_id > 0 ? (wp_make_link_relative(get_permalink($shop_id)) ?: '/') : '/';
@@ -257,10 +281,9 @@ function output_hreflang(): void {
 
 	foreach (LANGS as $lang) {
 		$url = $lang === DEFAULT_LANG ? $base . $path : $base . '/' . $lang . $path;
-		$hreflang = $lang === 'lv' ? 'lv' : $lang;
 		printf(
 			'<link rel="alternate" hreflang="%s" href="%s" />' . "\n",
-			esc_attr($hreflang),
+			esc_attr($lang),
 			esc_url($url)
 		);
 	}

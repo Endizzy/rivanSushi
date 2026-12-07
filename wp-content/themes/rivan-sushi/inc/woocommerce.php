@@ -353,7 +353,7 @@ function category_nav_items(): array {
 		}
 
 		$items[] = [
-			'name'  => $term->name,
+			'name'  => \Rivan\CategoryMeta\term_name((int) $term->term_id) ?: $term->name,
 			'url'   => get_term_link($term),
 			'slug'  => $term->slug,
 			'image' => $image,

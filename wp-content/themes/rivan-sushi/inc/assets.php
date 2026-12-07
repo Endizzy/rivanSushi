@@ -33,6 +33,16 @@ function enqueue(): void {
 		(string) (is_readable($main_css) ? filemtime($main_css) : RIVAN_THEME_VERSION)
 	);
 
+	if (is_front_page()) {
+		$home_css = RIVAN_THEME_DIR . '/assets/css/home.css';
+		wp_enqueue_style(
+			'rivan-home',
+			RIVAN_THEME_URI . '/assets/css/home.css',
+			['rivan-main'],
+			(string) (is_readable($home_css) ? filemtime($home_css) : RIVAN_THEME_VERSION)
+		);
+	}
+
 	wp_enqueue_script(
 		'rivan-main',
 		RIVAN_THEME_URI . '/assets/js/main.js',

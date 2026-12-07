@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 get_header();
 
-if (function_exists('is_shop') && is_shop() && !is_product_taxonomy()) {
+if (function_exists('is_shop') && (is_shop() || is_product_taxonomy())) {
 	\Rivan\Banners\render_carousel('rivan-hero--shop');
 }
 ?>
@@ -24,8 +24,6 @@ if (function_exists('is_shop') && is_shop() && !is_product_taxonomy()) {
 				<?php woocommerce_breadcrumb(); ?>
 			</div>
 			<?php
-		} elseif (function_exists('is_product_taxonomy') && is_product_taxonomy()) {
-			\Rivan\Banners\render_carousel('rivan-hero--contained');
 		}
 		?>
 

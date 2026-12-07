@@ -125,15 +125,21 @@ function sanitize_slides($raw): array {
 		}
 
 		$out[] = [
-			'image_id'    => $image_id,
-			'title'       => sanitize_lang_map($row['title'] ?? []),
-			'subtitle'    => sanitize_lang_map($row['subtitle'] ?? []),
-			'button_text' => sanitize_lang_map($row['button_text'] ?? []),
-			'button_url'  => isset($row['button_url']) ? esc_url_raw((string) $row['button_url']) : '',
+			'image_id'      => $image_id,
+			'title'         => sanitize_lang_map($row['title'] ?? []),
+			'subtitle'      => sanitize_lang_map($row['subtitle'] ?? []),
+			'button_text'   => sanitize_lang_map($row['button_text'] ?? []),
+			'button_url'    => isset($row['button_url']) ? esc_url_raw((string) $row['button_url']) : '',
+			'button_align'  => sanitize_button_align($row['button_align'] ?? 'left'),
 		];
 	}
 
 	return $out;
+}
+
+function sanitize_button_align($value): string {
+	$align = is_string($value) ? sanitize_key($value) : 'left';
+	return in_array($align, ['left', 'center', 'right'], true) ? $align : 'left';
 }
 
 /**
@@ -177,12 +183,13 @@ function get_slides(): array {
 		}
 
 		$slides[] = [
-			'image_id'    => $image_id,
-			'image_url'   => $url,
-			'title'       => localized_field($slide, 'title'),
-			'subtitle'    => localized_field($slide, 'subtitle'),
-			'button_text' => localized_field($slide, 'button_text'),
-			'button_url'  => isset($slide['button_url']) ? (string) $slide['button_url'] : '',
+			'image_id'     => $image_id,
+			'image_url'    => $url,
+			'title'        => localized_field($slide, 'title'),
+			'subtitle'     => localized_field($slide, 'subtitle'),
+			'button_text'  => localized_field($slide, 'button_text'),
+			'button_url'   => isset($slide['button_url']) ? (string) $slide['button_url'] : '',
+			'button_align' => sanitize_button_align($slide['button_align'] ?? 'left'),
 		];
 	}
 
@@ -218,9 +225,7 @@ function render_carousel(string $modifier = ''): void {
 	}
 
 	$classes[] = 'rivan-hero--carousel';
-	if ($modifier !== 'rivan-hero--contained') {
-		$classes[] = 'rivan-hero--bleed';
-	}
+	$classes[] = 'rivan-hero--bleed';
 	$count = count($slides);
 	?>
 	<section
@@ -234,6 +239,7 @@ function render_carousel(string $modifier = ''): void {
 				$has_button = $slide['button_text'] !== '' && $slide['button_url'] !== '';
 				$has_copy = $slide['title'] !== '' || $slide['subtitle'] !== '' || $has_button;
 				$label = $slide['title'] !== '' ? $slide['title'] : 'Rivan Sushi';
+				$align = sanitize_button_align($slide['button_align'] ?? 'left');
 				?>
 				<article
 					class="rivan-hero__slide<?php echo $index === 0 ? ' is-active' : ''; ?><?php echo $has_copy ? '' : ' rivan-hero__slide--media-only'; ?>"
@@ -250,7 +256,7 @@ function render_carousel(string $modifier = ''): void {
 						>
 					</div>
 					<?php if ($has_copy) : ?>
-						<div class="rivan-hero__copy">
+						<div class="rivan-hero__copy rivan-hero__copy--<?php echo esc_attr($align); ?>">
 							<?php if ($slide['title'] !== '') : ?>
 								<?php if ($index === 0) : ?>
 									<h1 class="rivan-hero__title"><?php echo esc_html($slide['title']); ?></h1>
@@ -273,12 +279,6 @@ function render_carousel(string $modifier = ''): void {
 		</div>
 
 		<?php if ($count > 1) : ?>
-			<button type="button" class="rivan-hero__nav rivan-hero__nav--prev" data-rivan-hero-prev aria-label="<?php echo esc_attr__('Previous banner', 'rivan-sushi'); ?>">
-				<span aria-hidden="true">‹</span>
-			</button>
-			<button type="button" class="rivan-hero__nav rivan-hero__nav--next" data-rivan-hero-next aria-label="<?php echo esc_attr__('Next banner', 'rivan-sushi'); ?>">
-				<span aria-hidden="true">›</span>
-			</button>
 			<div class="rivan-hero__dots" role="tablist" aria-label="<?php echo esc_attr__('Banner slides', 'rivan-sushi'); ?>">
 				<?php for ($i = 0; $i < $count; $i++) : ?>
 					<button
@@ -299,14 +299,12 @@ function render_carousel(string $modifier = ''): void {
  * @param string[] $classes
  */
 function render_fallback(array $classes): void {
-	if (!in_array('rivan-hero--contained', $classes, true)) {
-		$classes[] = 'rivan-hero--bleed';
-	}
+	$classes[] = 'rivan-hero--bleed';
 	$classes[] = 'rivan-hero--fallback';
 	?>
 	<section class="<?php echo esc_attr(implode(' ', $classes)); ?>">
 		<div class="rivan-hero__media rivan-hero__media--fallback" role="img" aria-label="Rivan Sushi"></div>
-		<div class="rivan-hero__copy">
+		<div class="rivan-hero__copy rivan-hero__copy--left">
 			<p class="rivan-hero__brand">Rivan Sushi</p>
 			<h1 class="rivan-hero__title"><?php echo esc_html(\Rivan\I18n\t('hero_title')); ?></h1>
 			<p class="rivan-hero__sub"><?php echo esc_html(\Rivan\I18n\t('hero_subtitle')); ?></p>
@@ -371,22 +369,23 @@ function render_admin_page(): void {
 }
 
 /**
- * @return array{image_id: int, title: array{lv: string, ru: string, en: string}, subtitle: array{lv: string, ru: string, en: string}, button_text: array{lv: string, ru: string, en: string}, button_url: string}
+ * @return array{image_id: int, title: array{lv: string, ru: string, en: string}, subtitle: array{lv: string, ru: string, en: string}, button_text: array{lv: string, ru: string, en: string}, button_url: string, button_align: string}
  */
 function empty_slide(): array {
 	$empty = ['lv' => '', 'ru' => '', 'en' => ''];
 	return [
-		'image_id'    => 0,
-		'title'       => $empty,
-		'subtitle'    => $empty,
-		'button_text' => $empty,
-		'button_url'  => '',
+		'image_id'     => 0,
+		'title'        => $empty,
+		'subtitle'     => $empty,
+		'button_text'  => $empty,
+		'button_url'   => '',
+		'button_align' => 'left',
 	];
 }
 
 /**
  * @param mixed $slide
- * @return array{image_id: int, title: array{lv: string, ru: string, en: string}, subtitle: array{lv: string, ru: string, en: string}, button_text: array{lv: string, ru: string, en: string}, button_url: string}
+ * @return array{image_id: int, title: array{lv: string, ru: string, en: string}, subtitle: array{lv: string, ru: string, en: string}, button_text: array{lv: string, ru: string, en: string}, button_url: string, button_align: string}
  */
 function normalize_admin_slide($slide): array {
 	$base = empty_slide();
@@ -395,6 +394,7 @@ function normalize_admin_slide($slide): array {
 	}
 	$base['image_id'] = isset($slide['image_id']) ? (int) $slide['image_id'] : 0;
 	$base['button_url'] = isset($slide['button_url']) ? (string) $slide['button_url'] : '';
+	$base['button_align'] = sanitize_button_align($slide['button_align'] ?? 'left');
 	foreach (['title', 'subtitle', 'button_text'] as $key) {
 		$base[$key] = sanitize_lang_map($slide[$key] ?? []);
 	}
@@ -403,13 +403,14 @@ function normalize_admin_slide($slide): array {
 
 /**
  * @param int|string $index
- * @param array{image_id: int, title: array{lv: string, ru: string, en: string}, subtitle: array{lv: string, ru: string, en: string}, button_text: array{lv: string, ru: string, en: string}, button_url: string} $slide
+ * @param array{image_id: int, title: array{lv: string, ru: string, en: string}, subtitle: array{lv: string, ru: string, en: string}, button_text: array{lv: string, ru: string, en: string}, button_url: string, button_align: string} $slide
  * @param array<string, string> $langs
  */
 function render_admin_slide($index, array $slide, array $langs): void {
 	$image_id = (int) $slide['image_id'];
 	$thumb = $image_id > 0 ? wp_get_attachment_image_url($image_id, 'medium') : '';
 	$name = 'rivan_banners[' . $index . ']';
+	$align = sanitize_button_align($slide['button_align'] ?? 'left');
 	?>
 	<div class="rivan-banner-card" data-rivan-banner-card>
 		<div class="rivan-banner-card__head">
@@ -459,6 +460,14 @@ function render_admin_slide($index, array $slide, array $langs): void {
 				<p>
 					<label><?php esc_html_e('Button URL (optional)', 'rivan-sushi'); ?></label><br>
 					<input type="text" class="widefat" name="<?php echo esc_attr($name); ?>[button_url]" value="<?php echo esc_attr($slide['button_url']); ?>" placeholder="/ or https://">
+				</p>
+				<p>
+					<label for="rivan-banner-align-<?php echo esc_attr((string) $index); ?>"><?php esc_html_e('Button / text position', 'rivan-sushi'); ?></label><br>
+					<select id="rivan-banner-align-<?php echo esc_attr((string) $index); ?>" name="<?php echo esc_attr($name); ?>[button_align]">
+						<option value="left" <?php selected($align, 'left'); ?>><?php esc_html_e('Left', 'rivan-sushi'); ?></option>
+						<option value="center" <?php selected($align, 'center'); ?>><?php esc_html_e('Center', 'rivan-sushi'); ?></option>
+						<option value="right" <?php selected($align, 'right'); ?>><?php esc_html_e('Right', 'rivan-sushi'); ?></option>
+					</select>
 				</p>
 			</div>
 		</div>
