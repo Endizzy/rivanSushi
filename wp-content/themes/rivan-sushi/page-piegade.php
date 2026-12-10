@@ -13,6 +13,7 @@ use function Rivan\I18n\t;
 
 $zones = [
 	[
+		'id'    => 1,
 		'color' => '#3cb371',
 		'name'  => t('delivery_zone_1_name'),
 		'desc'  => t('delivery_zone_1_desc'),
@@ -21,6 +22,7 @@ $zones = [
 		'free'  => t('delivery_zone_1_free'),
 	],
 	[
+		'id'    => 2,
 		'color' => '#e07828',
 		'name'  => t('delivery_zone_2_name'),
 		'desc'  => t('delivery_zone_2_desc'),
@@ -29,6 +31,7 @@ $zones = [
 		'free'  => t('delivery_zone_2_free'),
 	],
 	[
+		'id'    => 3,
 		'color' => '#c0392b',
 		'name'  => t('delivery_zone_3_name'),
 		'desc'  => t('delivery_zone_3_desc'),
@@ -37,6 +40,7 @@ $zones = [
 		'free'  => t('delivery_zone_3_free'),
 	],
 	[
+		'id'    => 4,
 		'color' => '#7b4aa8',
 		'name'  => t('delivery_zone_4_name'),
 		'desc'  => t('delivery_zone_4_desc'),
@@ -45,8 +49,6 @@ $zones = [
 		'free'  => t('delivery_zone_4_free'),
 	],
 ];
-
-$map_src = 'https://www.google.com/maps/d/embed?mid=1i3K6SayYVMZ0Wm6opIWad7xYsS5vOQY&ehbc=2E312F';
 ?>
 
 <section class="rivan-hero rivan-hero--compact rivan-delivery__hero">
@@ -59,14 +61,47 @@ $map_src = 'https://www.google.com/maps/d/embed?mid=1i3K6SayYVMZ0Wm6opIWad7xYsS5
 
 <section class="rivan-section rivan-section--delivery">
 	<div class="rivan-container">
-		<div class="rivan-delivery__map">
-			<iframe
-				title="<?php echo esc_attr(t('delivery_map_title')); ?>"
-				src="<?php echo esc_url($map_src); ?>"
-				loading="lazy"
-				referrerpolicy="no-referrer-when-downgrade"
-				allowfullscreen
-			></iframe>
+		<div class="rivan-delivery-check" data-rivan-delivery-check>
+			<div class="rivan-delivery-check__panel">
+				<h2><?php echo esc_html(t('delivery_check_title')); ?></h2>
+				<p class="rivan-delivery-check__lead"><?php echo esc_html(t('delivery_check_lead')); ?></p>
+
+				<form class="rivan-delivery-check__form" data-rivan-delivery-form autocomplete="off">
+					<label class="screen-reader-text" for="rivan-delivery-address"><?php echo esc_html(t('delivery_placeholder')); ?></label>
+					<div class="rivan-delivery-check__field">
+						<input
+							id="rivan-delivery-address"
+							type="text"
+							name="address"
+							data-rivan-delivery-input
+							placeholder="<?php echo esc_attr(t('delivery_placeholder')); ?>"
+							autocomplete="street-address"
+							aria-autocomplete="list"
+							aria-expanded="false"
+							aria-controls="rivan-delivery-suggestions"
+						>
+						<div
+							id="rivan-delivery-suggestions"
+							class="rivan-delivery-check__suggestions"
+							data-rivan-delivery-suggestions
+							role="listbox"
+							hidden
+						></div>
+					</div>
+					<button type="submit" class="rivan-btn rivan-btn--primary">
+						<?php echo esc_html(t('check_delivery')); ?>
+					</button>
+				</form>
+
+				<div class="rivan-delivery-check__result" data-rivan-delivery-result hidden></div>
+			</div>
+
+			<div
+				id="rivan-delivery-map"
+				class="rivan-delivery__map rivan-delivery__map--live"
+				role="region"
+				aria-label="<?php echo esc_attr(t('delivery_map_title')); ?>"
+			></div>
 		</div>
 
 		<header class="rivan-section__head rivan-delivery__head">

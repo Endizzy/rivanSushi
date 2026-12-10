@@ -13,9 +13,9 @@
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(ellipse 55% 40% at 8% 18%, rgba(224, 120, 40, 0.14), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 92% 8%, rgba(61, 44, 30, 0.1), transparent 65%),
-    radial-gradient(ellipse 40% 30% at 50% 60%, rgba(224, 120, 40, 0.05), transparent 70%);
+    radial-gradient(ellipse 55% 40% at 8% 28%, rgba(226, 6, 19, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 92% 22%, rgba(255, 255, 255, 0.07), transparent 65%),
+    radial-gradient(ellipse 40% 30% at 50% 70%, rgba(226, 6, 19, 0.04), transparent 70%);
 }
 
 .rivan-home .rivan-section {
@@ -24,7 +24,61 @@
 }
 
 .rivan-home .rivan-section--products {
-  padding-top: 1.5rem;
+  padding-top: 0;
+}
+
+.rivan-home .rivan-section--products .rivan-container {
+  padding-top: 1rem;
+}
+
+.rivan-home .rivan-section--products .rivan-section__head {
+  margin-bottom: 1.15rem;
+}
+
+/* Full-width hero; aspect-ratio keeps image from overflowing/cropping badly. */
+body.home .rivan-hero--bleed,
+body.home .rivan-hero--carousel,
+body.home .rivan-hero--fallback {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #0a0a0c;
+  box-shadow: inset 0 -1px 0 rgba(226, 6, 19, 0.35);
+}
+
+body.home .rivan-hero__media,
+body.home .rivan-hero__media--fallback {
+  height: auto;
+  aspect-ratio: 4 / 1;
+}
+
+body.home .rivan-hero__media img {
+  object-position: left center;
+}
+
+@media (min-width: 720px) {
+  body.home .rivan-hero__media,
+  body.home .rivan-hero__media--fallback {
+    aspect-ratio: 4.8 / 1;
+  }
+}
+
+@media (min-width: 861px) {
+  body.home .rivan-hero__media,
+  body.home .rivan-hero__media--fallback {
+    aspect-ratio: 6 / 1;
+  }
+
+  body.home .rivan-hero__media img {
+    object-position: center;
+  }
+
+  .rivan-home .rivan-section--products .rivan-container {
+    padding-top: 1.35rem;
+  }
 }
 
 .rivan-home .rivan-section__head {
@@ -71,13 +125,13 @@
 
 .rivan-home .rivan-section--cats {
   background:
-    linear-gradient(180deg, transparent 0%, rgba(255, 253, 249, 0.55) 18%, rgba(255, 253, 249, 0.7) 82%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, rgba(34, 34, 38, 0.55) 18%, rgba(34, 34, 38, 0.7) 82%, transparent 100%),
     repeating-linear-gradient(
       -12deg,
       transparent,
       transparent 11px,
-      rgba(61, 44, 30, 0.025) 11px,
-      rgba(61, 44, 30, 0.025) 12px
+      rgba(255, 255, 255, 0.025) 11px,
+      rgba(255, 255, 255, 0.025) 12px
     );
   border-block: 1px solid color-mix(in srgb, var(--rivan-line) 70%, transparent);
   margin-block: 0.35rem;
@@ -88,9 +142,9 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 20% 0%, rgba(224, 120, 40, 0.12), transparent 55%),
-    linear-gradient(165deg, #fffefb 0%, var(--rivan-bg-soft) 100%);
-  box-shadow: 0 8px 22px rgba(42, 33, 24, 0.05);
+    radial-gradient(circle at 20% 0%, rgba(226, 6, 19, 0.12), transparent 55%),
+    linear-gradient(165deg, var(--rivan-surface) 0%, var(--rivan-bg-soft) 100%);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
   transition:
     border-color 0.25s ease,
     transform 0.28s ease,
@@ -106,7 +160,7 @@
   width: 5.5rem;
   height: 5.5rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(224, 120, 40, 0.16), transparent 68%);
+  background: radial-gradient(circle, rgba(226, 6, 19, 0.16), transparent 68%);
   pointer-events: none;
   transition: transform 0.35s ease;
 }
@@ -121,7 +175,7 @@
 
 .rivan-home .rivan-cat-tile:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 30px rgba(42, 33, 24, 0.1);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.1);
 }
 
 .rivan-home .rivan-cat-tile:hover::before {
@@ -131,7 +185,7 @@
 .rivan-home .rivan-cat-tile__media {
   width: 3.1rem;
   height: 3.1rem;
-  box-shadow: inset 0 0 0 1px rgba(42, 33, 24, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 
 .rivan-home .rivan-section--about {
@@ -145,11 +199,11 @@
   padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 2.75rem);
   border-radius: calc(var(--rivan-radius) + 6px);
   background:
-    radial-gradient(ellipse 80% 70% at 10% 0%, rgba(224, 120, 40, 0.12), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(61, 44, 30, 0.08), transparent 50%),
-    linear-gradient(160deg, #fffefb 0%, #f4ebe0 100%);
+    radial-gradient(ellipse 80% 70% at 10% 0%, rgba(226, 6, 19, 0.12), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(255, 255, 255, 0.08), transparent 50%),
+    linear-gradient(160deg, var(--rivan-surface) 0%, var(--rivan-bg-soft) 100%);
   border: 1px solid color-mix(in srgb, var(--rivan-accent) 18%, var(--rivan-line));
-  box-shadow: 0 18px 40px rgba(42, 33, 24, 0.07);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.07);
   overflow: hidden;
   animation: rivan-home-rise 0.75s ease both;
   animation-delay: 0.12s;
@@ -168,7 +222,7 @@
   height: 9rem;
   top: -3rem;
   right: -2.5rem;
-  background: radial-gradient(circle, rgba(224, 120, 40, 0.2), transparent 70%);
+  background: radial-gradient(circle, rgba(226, 6, 19, 0.2), transparent 70%);
 }
 
 .rivan-home .rivan-about::after {
@@ -176,7 +230,7 @@
   height: 7rem;
   left: -2rem;
   bottom: -2.5rem;
-  background: radial-gradient(circle, rgba(61, 44, 30, 0.12), transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 70%);
 }
 
 .rivan-home .rivan-about__mark {
@@ -214,7 +268,7 @@
 .rivan-home .rivan-products > li.product:hover,
 .rivan-home .products > li.product:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 38px rgba(42, 33, 24, 0.12);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.12);
 }
 
 @keyframes rivan-home-rise {

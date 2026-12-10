@@ -1,20 +1,20 @@
 /* Rivan Sushi — design system (reference-inspired, own brand) */
 
 :root {
-  --rivan-bg: #f3efe8;
-  --rivan-bg-soft: #ebe4d8;
-  --rivan-surface: #fffdf9;
-  --rivan-ink: #2a2118;
-  --rivan-ink-muted: #6b5c4c;
-  --rivan-accent: #e07828;
-  --rivan-accent-deep: #c45a12;
-  --rivan-brown: #3d2c1e;
-  --rivan-promo: #14110e;
-  --rivan-sale: #7b4aa8;
-  --rivan-deal: #c0392b;
-  --rivan-line: rgba(42, 33, 24, 0.12);
+  --rivan-bg: #141414;
+  --rivan-bg-soft: #1c1c1e;
+  --rivan-surface: #222226;
+  --rivan-ink: #f5f5f5;
+  --rivan-ink-muted: #a8a8a8;
+  --rivan-accent: #e20613;
+  --rivan-accent-deep: #b8050f;
+  --rivan-brown: #f5f5f5;
+  --rivan-promo: #0d0d0d;
+  --rivan-sale: #9b6bc7;
+  --rivan-deal: #e20613;
+  --rivan-line: rgba(255, 255, 255, 0.1);
   --rivan-radius: 14px;
-  --rivan-shadow: 0 10px 28px rgba(42, 33, 24, 0.08);
+  --rivan-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Manrope", system-ui, sans-serif;
   --header-h: 6.25rem;
@@ -38,8 +38,8 @@ body {
   font-family: var(--font-body);
   color: var(--rivan-ink);
   background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(224, 120, 40, 0.08), transparent 60%),
-    radial-gradient(900px 400px at 100% 0%, rgba(61, 44, 30, 0.06), transparent 55%),
+    radial-gradient(1100px 480px at 8% -12%, rgba(226, 6, 19, 0.045), transparent 62%),
+    radial-gradient(900px 400px at 100% 0%, rgba(255, 255, 255, 0.025), transparent 55%),
     var(--rivan-bg);
   line-height: 1.5;
   min-height: 100vh;
@@ -72,7 +72,8 @@ ul {
   left: 1rem;
   top: 1rem;
   z-index: 1000;
-  background: #fff;
+  background: var(--rivan-surface);
+  color: var(--rivan-ink);
   padding: 0.5rem 1rem;
 }
 
@@ -84,7 +85,7 @@ ul {
 /* Promo bar */
 .rivan-promo-bar {
   background: var(--rivan-promo);
-  color: #f7efe4;
+  color: var(--rivan-ink);
   text-align: center;
   font-size: clamp(0.68rem, 2.4vw, 0.8rem);
   letter-spacing: 0.04em;
@@ -104,9 +105,10 @@ ul {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #f7f3ec;
+  background: color-mix(in srgb, var(--rivan-bg) 92%, #000);
   border-bottom: 1px solid var(--rivan-line);
   overflow: visible;
+  backdrop-filter: blur(10px);
 }
 
 .rivan-header__inner {
@@ -129,8 +131,9 @@ ul {
 }
 
 .rivan-brand__logo {
-  width: 2.6rem;
-  height: 2.6rem;
+  width: auto;
+  height: 3rem;
+  max-width: 7.5rem;
   object-fit: contain;
   border-radius: 0;
 }
@@ -176,7 +179,7 @@ ul {
   min-width: 0;
   max-width: 4.6rem;
   padding: 0.15rem 0.12rem;
-  color: #2f2a24;
+  color: var(--rivan-ink);
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -228,8 +231,8 @@ ul {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: linear-gradient(160deg, #2b2018 0%, #6a3d1f 100%);
-  color: #f8f1e8;
+  background: linear-gradient(160deg, #1a1a1c 0%, #2a1214 100%);
+  color: var(--rivan-ink);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -281,7 +284,7 @@ ul {
   font-weight: 700;
   text-transform: none;
   letter-spacing: 0;
-  color: #2f2a24;
+  color: var(--rivan-ink);
   cursor: pointer;
   list-style: none;
   border: 0;
@@ -310,7 +313,7 @@ ul {
   place-items: center;
   width: 2.75rem;
   height: 2.1rem;
-  color: #c0392b;
+  color: var(--rivan-ink);
 }
 
 .rivan-tool__icon svg {
@@ -359,9 +362,9 @@ ul {
   gap: 0.45rem;
   min-height: 2.15rem;
   padding: 0.35rem 0.7rem;
-  border: 1px solid rgba(42, 33, 24, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.22);
   border-radius: 6px;
-  background: #fff;
+  background: var(--rivan-surface);
   font-size: 0.86rem;
   font-weight: 600;
   text-transform: none;
@@ -398,7 +401,7 @@ ul {
   background: var(--rivan-surface);
   border: 1px solid var(--rivan-line);
   border-radius: 14px;
-  box-shadow: 0 14px 34px rgba(42, 33, 24, 0.14);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
   padding: 0.45rem;
   z-index: 60;
 }
@@ -429,7 +432,7 @@ ul {
   height: 2.5rem;
   border: 1px solid var(--rivan-line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--rivan-surface);
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -451,7 +454,7 @@ ul {
 
 .rivan-nav-toggle[aria-expanded="true"] {
   border-color: color-mix(in srgb, var(--rivan-accent) 45%, var(--rivan-line));
-  background: color-mix(in srgb, var(--rivan-accent) 10%, #fff);
+  background: color-mix(in srgb, var(--rivan-accent) 14%, var(--rivan-surface));
 }
 
 .rivan-nav-toggle[aria-expanded="true"] span:not(.screen-reader-text):nth-child(1) {
@@ -476,16 +479,17 @@ html.rivan-nav-lock body {
   position: relative;
   display: block;
   width: 100%;
-  margin: 0 0 1.75rem;
-  color: #f8f1e8;
-  background: #1d1510;
+  margin: 0;
+  color: var(--rivan-ink);
+  background: var(--rivan-bg-soft);
   overflow: hidden;
   animation: rivan-fade-up 0.7s ease both;
 }
 
 .rivan-hero--bleed {
   width: 100%;
-  max-width: none;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: 0;
 }
 
@@ -529,20 +533,28 @@ html.rivan-nav-lock body {
 .rivan-hero__media {
   position: relative;
   width: 100%;
+  max-width: 100%;
   line-height: 0;
-  background: #1d1510;
+  background: #0a0a0c;
+  aspect-ratio: 6 / 1;
+  height: auto;
+  overflow: hidden;
 }
 
 .rivan-hero__media img {
   display: block;
   width: 100%;
-  height: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .rivan-hero__media--fallback {
-  min-height: clamp(200px, 32vw, 420px);
+  aspect-ratio: 6 / 1;
+  height: auto;
   background:
-    linear-gradient(135deg, #2b2018 0%, #4a3424 55%, #6a3d1f 100%),
+    linear-gradient(135deg, #1a1a1c 0%, #241216 55%, #2a1214 100%),
     url("../img/hero-sushi.svg") right center / cover no-repeat;
 }
 
@@ -620,7 +632,7 @@ html.rivan-nav-lock body {
   background:
     linear-gradient(90deg, rgba(43, 32, 24, 0.55), transparent 35%),
     url("../img/hero-sushi.svg") center / cover no-repeat,
-    #1d1510;
+    var(--rivan-bg-soft);
   background-size: cover;
   background-position: center;
 }
@@ -655,7 +667,7 @@ html.rivan-nav-lock body {
 
 .rivan-hero__dot.is-active,
 .rivan-hero__dot:hover {
-  background: #f8f1e8;
+  background: var(--rivan-ink);
   transform: scale(1.15);
 }
 
@@ -738,13 +750,13 @@ html.rivan-nav-lock body {
 .rivan-btn--cart,
 .woocommerce ul.products li.product .button {
   width: 100%;
-  background: #3a3129;
+  background: var(--rivan-accent);
   color: #fff;
 }
 
 .rivan-btn--cart:hover,
 .woocommerce ul.products li.product .button:hover {
-  background: var(--rivan-brown);
+  background: var(--rivan-accent-deep);
 }
 
 /* Product grid */
@@ -783,7 +795,7 @@ html.rivan-nav-lock body {
 .rivan-card:hover,
 .woocommerce ul.products li.product:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 34px rgba(42, 33, 24, 0.12);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.12);
 }
 
 .rivan-card__media {
@@ -879,7 +891,7 @@ html.rivan-nav-lock body {
   min-height: 5.5rem;
   padding: 1rem;
   border-radius: var(--rivan-radius);
-  background: linear-gradient(160deg, #fff 0%, var(--rivan-bg-soft) 100%);
+  background: linear-gradient(160deg, var(--rivan-surface) 0%, var(--rivan-bg-soft) 100%);
   border: 1px solid var(--rivan-line);
   font-weight: 700;
   text-transform: uppercase;
@@ -912,9 +924,9 @@ html.rivan-nav-lock body {
 .rivan-footer {
   margin-top: 2.5rem;
   padding: 2.75rem 0 1rem;
-  background: #221910 !important;
-  border-top: 1px solid rgba(224, 120, 40, 0.22);
-  color: #f3ebe1;
+  background: var(--rivan-surface) !important;
+  border-top: 1px solid rgba(226, 6, 19, 0.22);
+  color: var(--rivan-ink);
 }
 
 .rivan-footer *,
@@ -1036,7 +1048,7 @@ html.rivan-nav-lock body {
 }
 
 .rivan-footer__more:hover {
-  color: #f0a15a;
+  color: var(--rivan-accent);
 }
 
 .rivan-footer__empty {
@@ -1067,7 +1079,7 @@ html.rivan-nav-lock body {
 
 .rivan-footer__cta {
   display: grid !important;
-  grid-template-columns: 4.25rem minmax(0, 1fr);
+  grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: 0.85rem;
   align-items: center;
   width: 100%;
@@ -1085,7 +1097,7 @@ html.rivan-nav-lock body {
   font-size: 0.98rem;
   font-weight: 650;
   line-height: 1.3;
-  color: #fff8f0;
+  color: var(--rivan-ink);
 }
 
 .rivan-footer__cta:hover .rivan-footer__cta-text {
@@ -1122,14 +1134,14 @@ html.rivan-nav-lock body {
   place-items: center;
   background: rgba(255, 253, 249, 0.08);
   border: 1px solid rgba(243, 235, 225, 0.14);
-  color: #f3ebe1;
+  color: var(--rivan-ink);
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .rivan-footer__social-link:hover {
   background: var(--rivan-accent);
   border-color: var(--rivan-accent);
-  color: #1a130e;
+  color: #fff;
 }
 
 .rivan-footer__social-link--muted {
@@ -1156,7 +1168,7 @@ html.rivan-nav-lock body {
   margin: 0 0 0.35rem !important;
   font-size: 1.35rem !important;
   font-weight: 700;
-  color: #fff8f0;
+  color: var(--rivan-ink);
 }
 
 .rivan-footer__subscribe-copy p {
@@ -1191,10 +1203,10 @@ html.rivan-nav-lock body {
   min-height: 2.85rem;
   margin: 0 !important;
   padding: 0.7rem 0.95rem !important;
-  border: 1px solid rgba(243, 235, 225, 0.14) !important;
+  border: 1px solid var(--rivan-line) !important;
   border-radius: 0.55rem !important;
-  background: rgba(255, 253, 249, 0.96) !important;
-  color: #2a2118 !important;
+  background: var(--rivan-bg) !important;
+  color: var(--rivan-ink) !important;
   font: inherit !important;
   font-size: 0.92rem !important;
   line-height: 1.3 !important;
@@ -1203,12 +1215,12 @@ html.rivan-nav-lock body {
 }
 
 .rivan-footer__form input[type="email"]::placeholder {
-  color: #6b5c4c;
+  color: var(--rivan-ink-muted);
   opacity: 1;
 }
 
 .rivan-footer__form input[type="email"]:focus {
-  outline: 2px solid rgba(224, 120, 40, 0.45);
+  outline: 2px solid rgba(226, 6, 19, 0.45);
   outline-offset: 1px;
   border-color: var(--rivan-accent) !important;
 }
@@ -1226,7 +1238,7 @@ html.rivan-nav-lock body {
   border: 0 !important;
   border-radius: 0.55rem !important;
   background: var(--rivan-accent) !important;
-  color: #1a130e !important;
+  color: #fff !important;
   font: inherit !important;
   font-size: 0.92rem !important;
   font-weight: 650 !important;
@@ -1241,8 +1253,8 @@ html.rivan-nav-lock body {
 
 .rivan-footer__form button:hover,
 .rivan-footer__form button[type="submit"]:hover {
-  background: #f0a15a !important;
-  color: #1a130e !important;
+  background: var(--rivan-accent-deep) !important;
+  color: #fff !important;
 }
 
 .rivan-footer__bottom {
@@ -1462,7 +1474,7 @@ html.rivan-nav-lock body {
   width: 3.4rem;
   height: 3.4rem;
   border-radius: 50%;
-  background: #15110e;
+  background: var(--rivan-accent);
   color: #fff;
   display: grid;
   place-items: center;
@@ -1614,7 +1626,7 @@ html.rivan-nav-lock body {
 .wc_payment_method {
   border: 1.5px solid var(--rivan-line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--rivan-surface);
   padding: 0.85rem 1rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1622,7 +1634,7 @@ html.rivan-nav-lock body {
 .wc_payment_method:has(input:checked),
 .wc_payment_method:hover {
   border-color: var(--rivan-accent);
-  box-shadow: 0 0 0 3px rgba(224, 120, 40, 0.12);
+  box-shadow: 0 0 0 3px rgba(226, 6, 19, 0.12);
 }
 
 .wc_payment_method label {
@@ -1648,7 +1660,7 @@ html.rivan-nav-lock body {
   border: 1px solid var(--rivan-line);
   border-radius: 12px;
   padding: 0.45rem 0.5rem;
-  background: #fff;
+  background: var(--rivan-surface);
 }
 
 .woocommerce-checkout .select2-container--default .select2-selection--single .select2-selection__rendered {
@@ -1886,7 +1898,7 @@ html.rivan-nav-lock body {
   height: 96px;
   border-radius: 12px;
   overflow: hidden;
-  background: #1a1410;
+  background: var(--rivan-bg-soft);
 }
 
 .rivan-cart-item__media img {
@@ -1929,7 +1941,7 @@ html.rivan-nav-lock body {
   text-align: center;
   font: inherit;
   font-weight: 700;
-  background: #fff;
+  background: var(--rivan-surface);
 }
 
 .rivan-cart-item__total {
@@ -1981,7 +1993,7 @@ html.rivan-nav-lock body {
   border: 1px solid var(--rivan-line);
   border-radius: 12px;
   padding: 0.65rem 0.85rem;
-  background: #fff;
+  background: var(--rivan-surface);
   font: inherit;
 }
 
@@ -2003,8 +2015,8 @@ html.rivan-nav-lock body {
 
 .rivan-cart-totals {
   background:
-    linear-gradient(165deg, #2b2018 0%, #4a3424 58%, #6a3d1f 100%);
-  color: #f8f1e8;
+    linear-gradient(165deg, #1a1a1c 0%, #241216 58%, #2a1214 100%);
+  color: var(--rivan-ink);
   border-radius: calc(var(--rivan-radius) + 4px);
   padding: 1.25rem 1.2rem 1.35rem;
   box-shadow: var(--rivan-shadow);
@@ -2196,7 +2208,7 @@ html.rivan-nav-lock body {
   border: 1px solid var(--rivan-line);
   border-radius: 12px;
   padding: 0.8rem 0.9rem;
-  background: #fff;
+  background: var(--rivan-surface);
   color: var(--rivan-ink);
   font: inherit;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -2208,7 +2220,7 @@ html.rivan-nav-lock body {
 .woocommerce-Input:focus {
   outline: none;
   border-color: var(--rivan-accent);
-  box-shadow: 0 0 0 3px rgba(224, 120, 40, 0.18);
+  box-shadow: 0 0 0 3px rgba(226, 6, 19, 0.18);
 }
 
 /* ===== Account / Auth ===== */
@@ -2237,8 +2249,8 @@ html.rivan-nav-lock body {
   flex-direction: column;
   height: 100%;
   background:
-    linear-gradient(165deg, #2b2018 0%, #4a3424 58%, #6a3d1f 100%);
-  color: #f8f1e8;
+    linear-gradient(165deg, #1a1a1c 0%, #241216 58%, #2a1214 100%);
+  color: var(--rivan-ink);
   border-radius: calc(var(--rivan-radius) + 4px);
   padding: 1.15rem 1rem 1rem;
   box-shadow: var(--rivan-shadow);
@@ -2363,21 +2375,21 @@ html.rivan-nav-lock body {
   border-radius: var(--rivan-radius);
   border: 1px solid var(--rivan-line);
   background:
-    linear-gradient(160deg, #fff 0%, var(--rivan-bg-soft) 100%);
+    linear-gradient(160deg, var(--rivan-surface) 0%, var(--rivan-bg-soft) 100%);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .rivan-account-card:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--rivan-accent) 45%, var(--rivan-line));
-  box-shadow: 0 12px 26px rgba(42, 33, 24, 0.1);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
 }
 
 .rivan-account-card__icon {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 12px;
-  background: rgba(224, 120, 40, 0.14);
+  background: rgba(226, 6, 19, 0.14);
   position: relative;
 }
 
@@ -2459,7 +2471,7 @@ html.rivan-nav-lock body {
   border: 1px solid var(--rivan-line);
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
+  background: var(--rivan-surface);
 }
 
 .woocommerce-MyAccount-content table.shop_table th,
@@ -2475,7 +2487,7 @@ html.rivan-nav-lock body {
 
 .woocommerce-MyAccount-content .button,
 .woocommerce-MyAccount-content button.button {
-  background: #3a3129;
+  background: var(--rivan-surface);
   color: #fff;
   border-radius: 10px;
   padding: 0.65rem 1rem;
@@ -2490,7 +2502,7 @@ html.rivan-nav-lock body {
 .woocommerce-Addresses .u-column1,
 .woocommerce-Addresses .u-column2,
 .woocommerce-address-fields {
-  background: linear-gradient(160deg, #fff 0%, var(--rivan-bg-soft) 100%);
+  background: linear-gradient(160deg, var(--rivan-surface) 0%, var(--rivan-bg-soft) 100%);
   border: 1px solid var(--rivan-line);
   border-radius: var(--rivan-radius);
   padding: 1rem 1.1rem;
@@ -2570,7 +2582,7 @@ html.rivan-nav-lock body {
   background:
     linear-gradient(165deg, rgba(43, 32, 24, 0.96), rgba(74, 52, 36, 0.96)),
     var(--rivan-brown);
-  color: #f8f1e8;
+  color: var(--rivan-ink);
   border-color: transparent;
 }
 
@@ -2693,7 +2705,7 @@ html.rivan-nav-lock body {
 .rivan-product__gallery .woocommerce-product-gallery__image {
   border-radius: var(--rivan-radius);
   overflow: hidden;
-  background: #1a1410;
+  background: var(--rivan-bg-soft);
 }
 
 .rivan-product__gallery .woocommerce-product-gallery__image img,
@@ -2816,7 +2828,7 @@ html.rivan-nav-lock body {
   text-align: center;
   font: inherit;
   font-weight: 700;
-  background: #fff;
+  background: var(--rivan-surface);
 }
 
 .rivan-product__summary .single_add_to_cart_button,
@@ -3016,17 +3028,18 @@ body.rivan-modal-open {
   height: 2.4rem;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 253, 249, 0.94);
+  background: var(--rivan-surface);
   color: var(--rivan-ink);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--rivan-line);
 }
 
 .rivan-modal__media-wrap {
   position: relative;
-  background: #1a1410;
+  background: var(--rivan-bg-soft);
 }
 
 .rivan-modal__media {
@@ -3110,7 +3123,7 @@ body.rivan-modal-open {
   gap: 0.35rem;
   padding: 0.4rem 0.7rem;
   border-radius: 999px;
-  background: #fff;
+  background: var(--rivan-surface);
   border: 1px solid var(--rivan-line);
   font-size: 0.86rem;
   font-weight: 600;
@@ -3140,7 +3153,7 @@ body.rivan-modal-open {
   padding: 0.85rem 1rem;
   border-radius: 14px;
   border: 1.5px solid var(--rivan-line);
-  background: #fff;
+  background: var(--rivan-surface);
   cursor: pointer;
   text-align: left;
   font: inherit;
@@ -3154,7 +3167,7 @@ body.rivan-modal-open {
 .rivan-modal__portion.is-active,
 .rivan-modal__portion:hover {
   border-color: var(--rivan-accent);
-  box-shadow: 0 0 0 3px rgba(224, 120, 40, 0.14);
+  box-shadow: 0 0 0 3px rgba(226, 6, 19, 0.14);
 }
 
 .rivan-modal__buy {
@@ -3301,7 +3314,7 @@ body.rivan-modal-open {
     margin: 0;
     padding: 1rem clamp(0.85rem, 3vw, 1.25rem) 1.35rem;
     background:
-      radial-gradient(900px 420px at 10% -10%, rgba(224, 120, 40, 0.08), transparent 55%),
+      radial-gradient(900px 420px at 10% -10%, rgba(226, 6, 19, 0.08), transparent 55%),
       var(--rivan-surface);
     border: 0;
     border-top: 1px solid var(--rivan-line);
@@ -3381,7 +3394,7 @@ body.rivan-modal-open {
     padding: 0.7rem 0.85rem;
     border-radius: 14px;
     background: var(--rivan-brown);
-    color: #f8f1e8;
+    color: var(--rivan-ink);
     font-size: 0.82rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -3507,8 +3520,9 @@ body.rivan-modal-open {
   }
 
   .rivan-brand__logo {
-    width: 2.1rem;
-    height: 2.1rem;
+    width: auto;
+    height: 2.45rem;
+    max-width: 6.25rem;
   }
 
   .rivan-brand__name {
@@ -3608,9 +3622,9 @@ body.rivan-modal-open {
   width: 100%;
   min-height: 2.65rem;
   padding: 0.55rem 0.9rem;
-  border: 1px solid rgba(42, 33, 24, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 12px;
-  background: #fff;
+  background: var(--rivan-surface);
   color: var(--rivan-ink);
   font: inherit;
   font-size: 0.92rem;
@@ -3664,7 +3678,7 @@ body.rivan-modal-open {
   background: var(--rivan-surface);
   border: 1px solid var(--rivan-line);
   border-radius: 14px;
-  box-shadow: 0 14px 34px rgba(42, 33, 24, 0.14);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
   max-height: min(18rem, 55vh);
   overflow-y: auto;
 }
@@ -3724,11 +3738,165 @@ body.rivan-modal-open {
 
 /* Delivery page */
 .rivan-delivery__hero {
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
   margin-bottom: 1.25rem;
 }
 
 .rivan-section--delivery {
   padding-top: 0;
+}
+
+.rivan-delivery-check {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.1rem;
+  margin-bottom: 1.85rem;
+  align-items: stretch;
+}
+
+.rivan-delivery-check__panel {
+  background: var(--rivan-surface);
+  border: 1px solid var(--rivan-line);
+  border-radius: calc(var(--rivan-radius) + 4px);
+  box-shadow: var(--rivan-shadow);
+  padding: 1.25rem 1.25rem 1.35rem;
+}
+
+.rivan-delivery-check__panel h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  font-weight: 600;
+}
+
+.rivan-delivery-check__lead {
+  margin: 0 0 1rem;
+  color: var(--rivan-ink-muted);
+}
+
+.rivan-delivery-check__form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.rivan-delivery-check__field {
+  position: relative;
+}
+
+.rivan-delivery-check__field input {
+  width: 100%;
+  border: 1px solid var(--rivan-line);
+  border-radius: 10px;
+  background: var(--rivan-surface);
+  color: var(--rivan-ink);
+  font: inherit;
+  padding: 0.8rem 0.9rem;
+}
+
+.rivan-delivery-check__field input:focus {
+  outline: 2px solid color-mix(in srgb, var(--rivan-accent) 45%, transparent);
+  outline-offset: 1px;
+  border-color: color-mix(in srgb, var(--rivan-accent) 50%, var(--rivan-line));
+}
+
+.rivan-delivery-check__suggestions {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.3rem);
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--rivan-surface);
+  border: 1px solid var(--rivan-line);
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+  max-height: 14rem;
+  overflow: auto;
+}
+
+.rivan-delivery-check__suggestion {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--rivan-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  padding: 0.65rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.rivan-delivery-check__suggestion:hover,
+.rivan-delivery-check__suggestion.is-active {
+  background: color-mix(in srgb, var(--rivan-accent) 12%, var(--rivan-bg-soft));
+}
+
+.rivan-delivery-check__form .rivan-btn {
+  width: 100%;
+  margin-top: 0;
+}
+
+.rivan-delivery-check__result {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--rivan-line);
+  background: var(--rivan-bg-soft);
+}
+
+.rivan-delivery-check__result.is-ok {
+  border-color: color-mix(in srgb, #3cb371 40%, var(--rivan-line));
+  background: color-mix(in srgb, #3cb371 14%, var(--rivan-surface));
+}
+
+.rivan-delivery-check__result.is-fail {
+  border-color: color-mix(in srgb, var(--rivan-accent) 35%, var(--rivan-line));
+  background: color-mix(in srgb, var(--rivan-accent) 8%, #fff);
+}
+
+.rivan-delivery-check__status {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+.rivan-delivery-check__address {
+  margin: 0 0 0.75rem;
+  color: var(--rivan-ink-muted);
+  font-size: 0.92rem;
+}
+
+.rivan-delivery-check__meta {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rivan-delivery-check__meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.rivan-delivery-check__meta span {
+  color: var(--rivan-ink-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.rivan-delivery-check__meta strong {
+  font-size: 0.98rem;
+  text-align: right;
 }
 
 .rivan-delivery__map {
@@ -3737,8 +3905,14 @@ body.rivan-modal-open {
   border: 1px solid var(--rivan-line);
   box-shadow: var(--rivan-shadow);
   background: var(--rivan-surface);
-  margin-bottom: 1.75rem;
+  margin-bottom: 0;
   min-height: clamp(280px, 48vh, 520px);
+}
+
+.rivan-delivery__map--live {
+  height: 100%;
+  min-height: clamp(320px, 52vh, 560px);
+  z-index: 0;
 }
 
 .rivan-delivery__map iframe {
@@ -3895,6 +4069,14 @@ body.rivan-modal-open {
 }
 
 @media (max-width: 860px) {
+  .rivan-delivery-check {
+    grid-template-columns: 1fr;
+  }
+
+  .rivan-delivery__map--live {
+    min-height: 300px;
+  }
+
   .rivan-delivery__zones {
     grid-template-columns: 1fr;
   }

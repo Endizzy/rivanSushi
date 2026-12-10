@@ -18,7 +18,7 @@ use function Rivan\I18n\switch_url;
 use function Rivan\WooCommerce\category_nav_items;
 use function Rivan\WooCommerce\cart_count_markup;
 
-$home_logo_url = RIVAN_THEME_URI . '/assets/img/logo-icon-brown.png';
+$home_logo_url = RIVAN_THEME_URI . '/assets/img/logo.png';
 $lang_code     = current_lang();
 $lang_name     = lang_labels()[$lang_code] ?? strtoupper($lang_code);
 
@@ -41,7 +41,7 @@ $lang_name     = lang_labels()[$lang_code] ?? strtoupper($lang_code);
 <header class="rivan-header">
 	<div class="rivan-header__inner">
 		<a class="rivan-brand" href="<?php echo esc_url(home_url('/')); ?>">
-			<img class="rivan-brand__logo" src="<?php echo esc_url($home_logo_url); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>" width="40" height="40" decoding="async">
+			<img class="rivan-brand__logo" src="<?php echo esc_url($home_logo_url); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>" width="120" height="120" decoding="async">
 		</a>
 
 		<button class="rivan-nav-toggle" type="button" aria-expanded="false" aria-controls="rivan-cat-nav" data-rivan-nav-toggle>
@@ -54,7 +54,7 @@ $lang_name     = lang_labels()[$lang_code] ?? strtoupper($lang_code);
 				<li>
 					<a class="rivan-cat-nav__link rivan-cat-nav__link--home" href="<?php echo esc_url(home_url('/')); ?>">
 						<span class="rivan-cat-nav__icon rivan-cat-nav__icon--home" aria-hidden="true">
-							<img src="<?php echo esc_url($home_logo_url); ?>" alt="" width="44" height="44" decoding="async">
+							<img src="<?php echo esc_url($home_logo_url); ?>" alt="" width="64" height="64" decoding="async">
 						</span>
 						<span class="rivan-cat-nav__label"><?php echo esc_html(t('home')); ?></span>
 					</a>

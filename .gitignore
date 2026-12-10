@@ -21,3 +21,7 @@ Thumbs.db
 *.log
 .env
 .env.local
+
+# Local DB dumps
+*.sql
+rivansushi-local.sql

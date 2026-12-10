@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('RIVAN_THEME_VERSION', '0.9.10');
+define('RIVAN_THEME_VERSION', '0.9.11');
 define('RIVAN_THEME_DIR', get_template_directory());
 define('RIVAN_THEME_URI', get_template_directory_uri());
 

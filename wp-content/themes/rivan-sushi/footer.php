@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 use function Rivan\I18n\t;
 use function Rivan\WooCommerce\category_nav_items;
 
-$footer_logo_url = RIVAN_THEME_URI . '/assets/img/logo-icon-white.png';
+$footer_logo_url = RIVAN_THEME_URI . '/assets/img/logo.png';
 
 $news_query = new WP_Query([
 	'post_type'           => 'post',
@@ -58,9 +58,9 @@ $shop_url       = function_exists('wc_get_page_permalink') ? wc_get_page_permali
 											<img src="<?php echo esc_url($thumb); ?>" alt="" width="56" height="56" loading="lazy" decoding="async">
 										<?php else : ?>
 											<svg viewBox="0 0 56 56" width="56" height="56" fill="none">
-												<rect width="56" height="56" fill="#2c2118"/>
-												<path d="M14 36c3-10 25-10 28 0v6H14v-6z" fill="#3a2c20" stroke="#e07828" stroke-width="1.2"/>
-												<circle cx="28" cy="24" r="5" fill="#e07828"/>
+												<rect width="56" height="56" fill="#1c1c1e"/>
+												<path d="M14 36c3-10 25-10 28 0v6H14v-6z" fill="#2a1214" stroke="#e20613" stroke-width="1.2"/>
+												<circle cx="28" cy="24" r="5" fill="#e20613"/>
 											</svg>
 										<?php endif; ?>
 									</span>
@@ -107,7 +107,7 @@ $shop_url       = function_exists('wc_get_page_permalink') ? wc_get_page_permali
 			<div class="rivan-footer__col rivan-footer__col--brand">
 				<a class="rivan-footer__cta" href="<?php echo esc_url((string) $shop_url); ?>">
 					<span class="rivan-footer__cta-logo" aria-hidden="true">
-						<img src="<?php echo esc_url($footer_logo_url); ?>" alt="" width="64" height="64" decoding="async">
+						<img src="<?php echo esc_url($footer_logo_url); ?>" alt="" width="96" height="96" decoding="async">
 					</span>
 					<span class="rivan-footer__cta-text"><?php echo esc_html(t('order_delivery_cta')); ?></span>
 				</a>
@@ -158,14 +158,14 @@ $shop_url       = function_exists('wc_get_page_permalink') ? wc_get_page_permali
 			</div>
 			<div class="rivan-footer__subscribe-art" aria-hidden="true">
 				<svg viewBox="0 0 120 72" width="120" height="72" fill="none">
-					<ellipse cx="46" cy="48" rx="28" ry="14" fill="rgba(224,120,40,0.18)"/>
-					<path d="M28 40c4-16 32-16 36 0-4 12-32 12-36 0z" fill="#f4ebe0" stroke="#e07828" stroke-width="1.5"/>
-					<path d="M38 34c2-4 14-4 16 0" stroke="#e07828" stroke-width="2" stroke-linecap="round"/>
-					<circle cx="46" cy="38" r="3.5" fill="#c0392b"/>
-					<path d="M72 44c6-18 34-14 34 4-6 12-30 10-34-4z" fill="#fff8f0" stroke="#e07828" stroke-width="1.5"/>
-					<path d="M84 36c8-2 16 2 18 8" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round"/>
-					<circle cx="90" cy="42" r="2.5" fill="#7b4aa8"/>
-					<path d="M52 28c4-10 18-8 20 2" stroke="#f3ebe1" stroke-width="1.4" stroke-linecap="round"/>
+					<ellipse cx="46" cy="48" rx="28" ry="14" fill="rgba(226,6,19,0.18)"/>
+					<path d="M28 40c4-16 32-16 36 0-4 12-32 12-36 0z" fill="#2a1214" stroke="#e20613" stroke-width="1.5"/>
+					<path d="M38 34c2-4 14-4 16 0" stroke="#e20613" stroke-width="2" stroke-linecap="round"/>
+					<circle cx="46" cy="38" r="3.5" fill="#e20613"/>
+					<path d="M72 44c6-18 34-14 34 4-6 12-30 10-34-4z" fill="#222226" stroke="#e20613" stroke-width="1.5"/>
+					<path d="M84 36c8-2 16 2 18 8" stroke="#f5f5f5" stroke-width="2" stroke-linecap="round"/>
+					<circle cx="90" cy="42" r="2.5" fill="#9b6bc7"/>
+					<path d="M52 28c4-10 18-8 20 2" stroke="#f5f5f5" stroke-width="1.4" stroke-linecap="round"/>
 				</svg>
 			</div>
 			<form class="rivan-footer__form" method="post" action="<?php echo esc_url(home_url('/')); ?>">

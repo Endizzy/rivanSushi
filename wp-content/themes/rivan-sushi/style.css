@@ -12,3 +12,7 @@ Tags: e-commerce, custom-menu, translation-ready, woocommerce
 */
 
 /* Design tokens + base live in assets/css/main.css */
+
+.rivan-hero rivan-hero--compact rivan-delivery__hero {
+    margin-inline: auto;
+}
