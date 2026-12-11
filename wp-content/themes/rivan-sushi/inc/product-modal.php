@@ -167,9 +167,10 @@ function ajax_add_to_cart(): void {
 	$count_html = ob_get_clean() ?: '';
 
 	wp_send_json_success([
-		'message'    => \Rivan\I18n\t('added_to_cart'),
-		'cart_count' => WC()->cart->get_cart_contents_count(),
-		'count_html' => $count_html,
-		'fragments'  => apply_filters('woocommerce_add_to_cart_fragments', []),
+		'message'      => \Rivan\I18n\t('added_to_cart'),
+		'product_name' => $product->get_name(),
+		'cart_count'   => WC()->cart->get_cart_contents_count(),
+		'count_html'   => $count_html,
+		'fragments'    => apply_filters('woocommerce_add_to_cart_fragments', []),
 	]);
 }

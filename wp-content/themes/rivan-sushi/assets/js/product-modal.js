@@ -13,7 +13,6 @@
   const compositionList = root.querySelector("[data-modal-composition-list]");
   const portionsWrap = root.querySelector("[data-modal-portions]");
   const portionsList = root.querySelector("[data-modal-portions-list]");
-  const qtyInput = root.querySelector("[data-modal-qty]");
   const priceEl = root.querySelector("[data-modal-price]");
   const addBtn = root.querySelector("[data-modal-add]");
   const statusEl = root.querySelector("[data-modal-status]");
@@ -29,6 +28,24 @@
     statusEl.hidden = !text;
     statusEl.classList.toggle("is-error", Boolean(isError));
   };
+
+  const getQtyInput = () => root.querySelector("[data-modal-qty]");
+
+  const readQty = () => {
+    const input = getQtyInput();
+    return Math.max(1, parseInt(String(input?.value || "1"), 10) || 1);
+  };
+
+  const setQty = (value) => {
+    const input = getQtyInput();
+    if (!input) return;
+    const next = Math.max(1, Math.min(99, Number(value) || 1));
+    input.value = String(next);
+  };
+
+  root.addEventListener("change", (event) => {
+    if (event.target?.matches?.("[data-modal-qty]")) setQty(readQty());
+  });
 
   const close = () => {
     root.classList.remove("is-open");
@@ -131,7 +148,7 @@
     }
     renderComposition(product.composition, product.labels?.composition);
     renderPortions(product);
-    if (qtyInput) qtyInput.value = "1";
+    setQty(1);
     if (addBtn) {
       addBtn.textContent = product.labels?.add || "Add";
       addBtn.disabled = !product.is_purchasable || !product.is_in_stock;
@@ -204,7 +221,7 @@
     const body = new FormData();
     body.append("action", "rivan_modal_add_to_cart");
     body.append("product_id", String(current.id));
-    body.append("quantity", String(qtyInput?.value || 1));
+    body.append("quantity", String(readQty()));
     if (selectedVariationId) body.append("variation_id", String(selectedVariationId));
 
     try {
@@ -224,11 +241,28 @@
         }
       });
 
-      setStatus(json.data.message || window.rivanTheme.i18n?.added || "");
-      window.setTimeout(close, 650);
+      const toastTitle = json.data.message || window.rivanTheme.i18n?.added || "";
+      const toastMessage = json.data.product_name || current?.title || "";
+      close();
+      if (typeof window.rivanToast === "function") {
+        window.rivanToast({
+          title: toastTitle,
+          message: toastMessage,
+          type: "success",
+        });
+      } else {
+        setStatus(toastTitle);
+      }
+      addBtn.disabled = false;
     } catch (err) {
       setStatus(err.message || "Error", true);
       addBtn.disabled = false;
+      if (typeof window.rivanToast === "function") {
+        window.rivanToast({
+          title: err.message || "Error",
+          type: "error",
+        });
+      }
     }
   };
 

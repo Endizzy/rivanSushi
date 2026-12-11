@@ -43,30 +43,34 @@ function enqueue(): void {
 		);
 	}
 
+	$main_js = RIVAN_THEME_DIR . '/assets/js/main.js';
 	wp_enqueue_script(
 		'rivan-main',
 		RIVAN_THEME_URI . '/assets/js/main.js',
 		[],
-		RIVAN_THEME_VERSION,
+		(string) (is_readable($main_js) ? filemtime($main_js) : RIVAN_THEME_VERSION),
 		true
 	);
 
+	$modal_js = RIVAN_THEME_DIR . '/assets/js/product-modal.js';
 	wp_enqueue_script(
 		'rivan-product-modal',
 		RIVAN_THEME_URI . '/assets/js/product-modal.js',
 		['rivan-main'],
-		RIVAN_THEME_VERSION,
+		(string) (is_readable($modal_js) ? filemtime($modal_js) : RIVAN_THEME_VERSION),
 		true
 	);
 
 	wp_localize_script('rivan-main', 'rivanTheme', [
 		'ajaxUrl' => admin_url('admin-ajax.php'),
+		'cartUrl' => function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/cart/'),
 		'lang'    => \Rivan\I18n\current_lang(),
 		'i18n'    => [
-			'added'   => \Rivan\I18n\t('added_to_cart'),
-			'cart'    => \Rivan\I18n\t('cart'),
-			'loading' => \Rivan\I18n\t('loading'),
-			'close'   => \Rivan\I18n\t('close'),
+			'added'    => \Rivan\I18n\t('added_to_cart'),
+			'viewCart' => \Rivan\I18n\t('view_cart'),
+			'cart'     => \Rivan\I18n\t('cart'),
+			'loading'  => \Rivan\I18n\t('loading'),
+			'close'    => \Rivan\I18n\t('close'),
 		],
 	]);
 

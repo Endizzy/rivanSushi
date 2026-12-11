@@ -1933,15 +1933,8 @@ html.rivan-nav-lock body {
   font-weight: 600;
 }
 
-.rivan-cart-item__qty .qty {
-  width: 4.2rem;
+.rivan-cart-item__qty .rivan-qty {
   height: 2.7rem;
-  border: 1px solid var(--rivan-line);
-  border-radius: 12px;
-  text-align: center;
-  font: inherit;
-  font-weight: 700;
-  background: var(--rivan-surface);
 }
 
 .rivan-cart-item__total {
@@ -2487,7 +2480,7 @@ html.rivan-nav-lock body {
 
 .woocommerce-MyAccount-content .button,
 .woocommerce-MyAccount-content button.button {
-  background: var(--rivan-surface);
+  background: var(--rivan-accent);
   color: #fff;
   border-radius: 10px;
   padding: 0.65rem 1rem;
@@ -2495,7 +2488,7 @@ html.rivan-nav-lock body {
 
 .woocommerce-MyAccount-content .button:hover,
 .woocommerce-MyAccount-content button.button:hover {
-  background: var(--rivan-brown);
+  background: var(--rivan-accent-deep);
 }
 
 .woocommerce-Address,
@@ -2820,17 +2813,6 @@ html.rivan-nav-lock body {
   margin: 0;
 }
 
-.rivan-product__summary .quantity .qty {
-  width: 4.5rem;
-  height: 3rem;
-  border: 1px solid var(--rivan-line);
-  border-radius: 12px;
-  text-align: center;
-  font: inherit;
-  font-weight: 700;
-  background: var(--rivan-surface);
-}
-
 .rivan-product__summary .single_add_to_cart_button,
 .rivan-product__summary button.single_add_to_cart_button {
   flex: 1 1 12rem;
@@ -2911,8 +2893,8 @@ html.rivan-nav-lock body {
 }
 
 .woocommerce-tabs ul.tabs li.active {
-  background: var(--rivan-brown);
-  border-color: var(--rivan-brown);
+  background: var(--rivan-accent);
+  border-color: var(--rivan-accent);
 }
 
 .woocommerce-tabs ul.tabs li.active a {
@@ -2980,6 +2962,27 @@ body.rivan-modal-open {
   transform: translateY(14px) scale(0.98);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4a4e transparent;
+}
+
+.rivan-modal__dialog::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rivan-modal__dialog::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 12px 0;
+}
+
+.rivan-modal__dialog::-webkit-scrollbar-thumb {
+  background: #3a3a3e;
+  border-radius: 999px;
+  border: 2px solid var(--rivan-surface);
+}
+
+.rivan-modal__dialog::-webkit-scrollbar-thumb:hover {
+  background: #55555a;
 }
 
 .rivan-modal.is-open .rivan-modal__dialog {
@@ -3080,7 +3083,7 @@ body.rivan-modal-open {
   font-size: clamp(1.7rem, 4vw, 2.2rem);
   font-weight: 600;
   line-height: 1.1;
-  color: var(--rivan-brown);
+  color: var(--rivan-ink);
 }
 
 .rivan-modal__short {
@@ -3153,20 +3156,27 @@ body.rivan-modal-open {
   padding: 0.85rem 1rem;
   border-radius: 14px;
   border: 1.5px solid var(--rivan-line);
-  background: var(--rivan-surface);
+  background: var(--rivan-bg-soft);
+  color: var(--rivan-ink);
   cursor: pointer;
   text-align: left;
   font: inherit;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.rivan-modal__portion span {
+  color: var(--rivan-ink);
+  font-weight: 650;
 }
 
 .rivan-modal__portion strong {
-  color: var(--rivan-deal);
+  color: var(--rivan-accent);
 }
 
 .rivan-modal__portion.is-active,
 .rivan-modal__portion:hover {
   border-color: var(--rivan-accent);
+  background: color-mix(in srgb, var(--rivan-accent) 10%, var(--rivan-bg-soft));
   box-shadow: 0 0 0 3px rgba(226, 6, 19, 0.14);
 }
 
@@ -3179,7 +3189,7 @@ body.rivan-modal-open {
 .rivan-modal__price {
   font-size: 1.35rem;
   font-weight: 800;
-  color: var(--rivan-deal);
+  color: var(--rivan-accent);
 }
 
 .rivan-modal__price del {
@@ -3191,18 +3201,82 @@ body.rivan-modal-open {
 
 .rivan-modal__actions {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: auto 1fr;
   gap: 0.65rem;
+  align-items: stretch;
 }
 
-.rivan-modal__qty input {
-  width: 100%;
+/* Shared WooCommerce / modal quantity counter */
+.rivan-qty,
+.woocommerce .quantity.rivan-qty {
+  display: inline-grid;
+  grid-template-columns: 2.65rem minmax(2.5rem, 3rem) 2.65rem;
+  align-items: stretch;
+  width: auto;
   height: 3rem;
+  margin: 0;
   border: 1px solid var(--rivan-line);
   border-radius: 12px;
+  background: var(--rivan-bg-soft);
+  overflow: hidden;
+  float: none;
+}
+
+.rivan-qty__btn {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--rivan-ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rivan-qty__btn:hover,
+.rivan-qty__btn:focus-visible {
+  background: color-mix(in srgb, var(--rivan-accent) 16%, transparent);
+  color: var(--rivan-accent);
+  outline: none;
+}
+
+.rivan-qty .qty,
+.rivan-qty input.qty,
+.woocommerce .rivan-qty .qty {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline: 1px solid var(--rivan-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rivan-ink);
   text-align: center;
   font: inherit;
   font-weight: 700;
+  font-size: 1rem;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.rivan-qty .qty::-webkit-outer-spin-button,
+.rivan-qty .qty::-webkit-inner-spin-button,
+.rivan-qty input.qty::-webkit-outer-spin-button,
+.rivan-qty input.qty::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.rivan-qty .qty:focus,
+.rivan-qty input.qty:focus {
+  outline: none;
+  box-shadow: none;
 }
 
 .rivan-modal__add {
@@ -3393,12 +3467,18 @@ body.rivan-modal-open {
     min-height: 3rem;
     padding: 0.7rem 0.85rem;
     border-radius: 14px;
-    background: var(--rivan-brown);
-    color: var(--rivan-ink);
+    background: var(--rivan-accent);
+    color: #fff;
     font-size: 0.82rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
+  }
+
+  .rivan-cat-nav__extras a:hover,
+  .rivan-cat-nav__extras a:focus-visible {
+    background: var(--rivan-accent-deep);
+    color: #fff;
   }
 
   .rivan-tool--cart .rivan-tool__label {
@@ -4079,5 +4159,134 @@ body.rivan-modal-open {
 
   .rivan-delivery__zones {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Toast notifications ===== */
+.rivan-toast-host {
+  position: fixed;
+  z-index: 200;
+  right: 1rem;
+  bottom: calc(1.1rem + 3.8rem + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 0.65rem;
+  width: min(22rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.rivan-toast {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.9rem 0.95rem;
+  border-radius: 14px;
+  background: #1a1a1e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  color: var(--rivan-ink);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.rivan-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.rivan-toast--success {
+  border-color: rgba(226, 6, 19, 0.45);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(226, 6, 19, 0.12);
+}
+
+.rivan-toast--error {
+  border-color: rgba(226, 6, 19, 0.7);
+}
+
+.rivan-toast__icon {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background: var(--rivan-accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rivan-toast--error .rivan-toast__icon {
+  background: #7a1010;
+}
+
+.rivan-toast__body {
+  min-width: 0;
+  padding-top: 0.1rem;
+}
+
+.rivan-toast__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.rivan-toast__message {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--rivan-ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rivan-toast__link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--rivan-accent);
+}
+
+.rivan-toast__link:hover {
+  color: #fff;
+}
+
+.rivan-toast__close {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rivan-ink-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rivan-toast__close:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .rivan-toast-host {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    bottom: calc(1rem + 3.8rem + env(safe-area-inset-bottom, 0px));
   }
 }

@@ -44,10 +44,12 @@ use function Rivan\I18n\t;
 			<div class="rivan-modal__buy">
 				<div class="rivan-modal__price" data-modal-price></div>
 				<div class="rivan-modal__actions">
-					<label class="rivan-modal__qty">
+					<div class="quantity rivan-qty rivan-modal__qty" data-modal-qty-wrap>
 						<span class="screen-reader-text"><?php echo esc_html(t('quantity')); ?></span>
-						<input type="number" min="1" value="1" data-modal-qty />
-					</label>
+						<button type="button" class="rivan-qty__btn" data-rivan-qty-minus aria-label="−">−</button>
+						<input type="number" class="qty" min="1" value="1" inputmode="numeric" data-modal-qty />
+						<button type="button" class="rivan-qty__btn" data-rivan-qty-plus aria-label="+">+</button>
+					</div>
 					<button type="button" class="rivan-btn rivan-btn--primary rivan-modal__add" data-modal-add>
 						<?php echo esc_html(t('add_to_cart')); ?>
 					</button>

@@ -255,4 +255,128 @@
 
     start();
   });
+
+  // Shared +/- quantity counters (cart, product, modal).
+  const adjustQtyInput = (input, delta) => {
+    if (!input || input.readOnly || input.disabled) return;
+    const step = Math.max(1, parseFloat(input.step) || 1);
+    const min = input.min !== "" ? parseFloat(input.min) : 0;
+    const max = input.max !== "" ? parseFloat(input.max) : 99;
+    const current = parseFloat(input.value);
+    const base = Number.isFinite(current) ? current : min;
+    let next = base + delta * step;
+    if (Number.isFinite(min)) next = Math.max(min, next);
+    if (Number.isFinite(max) && max > 0) next = Math.min(max, next);
+    if (!Number.isInteger(step)) {
+      input.value = String(next);
+    } else {
+      input.value = String(Math.round(next));
+    }
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+
+  document.addEventListener("click", (event) => {
+    const minus = event.target.closest("[data-rivan-qty-minus]");
+    const plus = event.target.closest("[data-rivan-qty-plus]");
+    if (!minus && !plus) return;
+
+    const wrap = (minus || plus).closest(".rivan-qty, .quantity");
+    const input = wrap?.querySelector("input.qty, input[type='number']");
+    if (!input) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    adjustQtyInput(input, minus ? -1 : 1);
+  });
+
+  document.addEventListener(
+    "blur",
+    (event) => {
+      const input = event.target;
+      if (!input?.matches?.(".rivan-qty input, .quantity input.qty")) return;
+      adjustQtyInput(input, 0);
+    },
+    true
+  );
+
+  // Toast notifications (cart / success / error).
+  const ensureToastHost = () => {
+    let host = document.querySelector("[data-rivan-toast-host]");
+    if (host) return host;
+    host = document.createElement("div");
+    host.className = "rivan-toast-host";
+    host.setAttribute("data-rivan-toast-host", "");
+    host.setAttribute("aria-live", "polite");
+    host.setAttribute("aria-relevant", "additions");
+    document.body.appendChild(host);
+    return host;
+  };
+
+  const showToast = (options = {}) => {
+    const {
+      title = window.rivanTheme?.i18n?.added || "",
+      message = "",
+      type = "success",
+      duration = 4200,
+    } = typeof options === "string" ? { title: options } : options;
+
+    const host = ensureToastHost();
+    const toast = document.createElement("div");
+    toast.className = `rivan-toast rivan-toast--${type}`;
+    toast.setAttribute("role", "status");
+
+    const cartUrl = window.rivanTheme?.cartUrl || "";
+    const viewCart = window.rivanTheme?.i18n?.viewCart || "";
+
+    toast.innerHTML = `
+      <span class="rivan-toast__icon" aria-hidden="true">${type === "error" ? "!" : "✓"}</span>
+      <div class="rivan-toast__body">
+        <p class="rivan-toast__title"></p>
+        ${message ? `<p class="rivan-toast__message"></p>` : ""}
+        ${type === "success" && cartUrl ? `<a class="rivan-toast__link" href="${cartUrl}"></a>` : ""}
+      </div>
+      <button type="button" class="rivan-toast__close" aria-label="${window.rivanTheme?.i18n?.close || "Close"}">×</button>
+    `;
+
+    const titleEl = toast.querySelector(".rivan-toast__title");
+    const messageEl = toast.querySelector(".rivan-toast__message");
+    const linkEl = toast.querySelector(".rivan-toast__link");
+    if (titleEl) titleEl.textContent = title;
+    if (messageEl) messageEl.textContent = message;
+    if (linkEl) linkEl.textContent = viewCart;
+
+    const remove = () => {
+      toast.classList.remove("is-visible");
+      window.setTimeout(() => toast.remove(), 280);
+    };
+
+    toast.querySelector(".rivan-toast__close")?.addEventListener("click", remove);
+    host.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add("is-visible"));
+
+    if (duration > 0) {
+      window.setTimeout(remove, duration);
+    }
+
+    return toast;
+  };
+
+  window.rivanToast = showToast;
+
+  // WooCommerce loop AJAX add-to-cart toast.
+  if (window.jQuery) {
+    window.jQuery(document.body).on("added_to_cart", (_event, _fragments, _hash, $button) => {
+      const btn = $button && $button.jquery ? $button.get(0) : $button;
+      const name =
+        ($button && $button.jquery && $button.data("product_name")) ||
+        btn?.closest?.(".product, .rivan-card")?.querySelector?.(".woocommerce-loop-product__title, .rivan-card__title")?.textContent?.trim() ||
+        "";
+      showToast({
+        title: window.rivanTheme?.i18n?.added || "",
+        message: name,
+        type: "success",
+      });
+    });
+  }
 })();
