@@ -232,7 +232,7 @@ function render_carousel(string $modifier = ''): void {
 		class="<?php echo esc_attr(implode(' ', $classes)); ?>"
 		data-rivan-hero-carousel
 		aria-roledescription="carousel"
-		aria-label="<?php echo esc_attr__('Promotions', 'rivan-sushi'); ?>"
+		aria-label="<?php echo esc_attr(\Rivan\I18n\t('hero_promotions')); ?>"
 	>
 		<div class="rivan-hero__viewport">
 			<?php foreach ($slides as $index => $slide) :
@@ -279,13 +279,13 @@ function render_carousel(string $modifier = ''): void {
 		</div>
 
 		<?php if ($count > 1) : ?>
-			<div class="rivan-hero__dots" role="tablist" aria-label="<?php echo esc_attr__('Banner slides', 'rivan-sushi'); ?>">
+			<div class="rivan-hero__dots" role="tablist" aria-label="<?php echo esc_attr(\Rivan\I18n\t('hero_slides')); ?>">
 				<?php for ($i = 0; $i < $count; $i++) : ?>
 					<button
 						type="button"
 						class="rivan-hero__dot<?php echo $i === 0 ? ' is-active' : ''; ?>"
 						data-rivan-hero-dot="<?php echo (int) $i; ?>"
-						aria-label="<?php echo esc_attr(sprintf(__('Go to banner %d', 'rivan-sushi'), $i + 1)); ?>"
+						aria-label="<?php echo esc_attr(sprintf(\Rivan\I18n\t('hero_go_to_slide'), $i + 1)); ?>"
 						aria-selected="<?php echo $i === 0 ? 'true' : 'false'; ?>"
 					></button>
 				<?php endfor; ?>

@@ -24,7 +24,7 @@ use function Rivan\I18n\t;
 				<h1 class="rivan-thankyou__title"><?php echo esc_html(t('order_failed_title')); ?></h1>
 				<p class="woocommerce-notice woocommerce-notice--error woocommerce-thankyou-order-failed">
 					<?php
-					$default_order_failed_text = esc_html__('Unfortunately your order cannot be processed as the originating bank/merchant has declined your transaction. Please attempt your purchase again.', 'woocommerce');
+					$default_order_failed_text = esc_html(t('order_failed_text'));
 					$order_failed_text = apply_filters('woocommerce_thankyou_order_failed_text', $default_order_failed_text, $order);
 					echo wp_kses_post(is_string($order_failed_text) ? $order_failed_text : $default_order_failed_text);
 					?>

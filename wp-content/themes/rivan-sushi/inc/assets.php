@@ -141,7 +141,7 @@ function enqueue_delivery_assets(): void {
 			'lat' => 56.928092,
 			'lng' => 24.0762802,
 		],
-		'restaurantLabel'    => 'Rivan Sushi — Mārupes iela 35',
+		'restaurantLabel'    => \Rivan\I18n\t('delivery_restaurant_label'),
 		'restaurantIconUrl'  => RIVAN_THEME_URI . '/assets/img/restaurant-pin.svg',
 		'i18n'            => [
 			'loading'      => \Rivan\I18n\t('loading'),

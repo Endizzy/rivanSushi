@@ -32,7 +32,7 @@ $lang_name     = lang_labels()[$lang_code] ?? strtoupper($lang_code);
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="rivan-skip" href="#content"><?php echo esc_html(t('home')); ?> — content</a>
+<a class="rivan-skip" href="#content"><?php echo esc_html(t('skip_to_content')); ?></a>
 
 <div class="rivan-promo-bar" role="note">
 	<span><?php echo esc_html(t('promo_bar')); ?></span>
@@ -46,7 +46,7 @@ $lang_name     = lang_labels()[$lang_code] ?? strtoupper($lang_code);
 
 		<button class="rivan-nav-toggle" type="button" aria-expanded="false" aria-controls="rivan-cat-nav" data-rivan-nav-toggle>
 			<span></span><span></span><span></span>
-			<span class="screen-reader-text">Menu</span>
+			<span class="screen-reader-text"><?php echo esc_html(t('menu_nav')); ?></span>
 		</button>
 
 		<nav id="rivan-cat-nav" class="rivan-cat-nav" aria-label="<?php echo esc_attr(t('categories')); ?>">
@@ -102,8 +102,13 @@ $lang_name     = lang_labels()[$lang_code] ?? strtoupper($lang_code);
 			<?php if (function_exists('wc_get_page_permalink')) : ?>
 				<details class="rivan-account">
 					<summary class="rivan-tool rivan-tool--account">
+						<span class="rivan-tool__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+								<circle cx="12" cy="7" r="4"/>
+							</svg>
+						</span>
 						<span class="rivan-tool__label"><?php echo esc_html(t('account')); ?></span>
-						<span class="rivan-tool__chev" aria-hidden="true"></span>
 					</summary>
 					<ul class="rivan-account__menu">
 						<li><a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>"><?php echo esc_html(t('account')); ?></a></li>

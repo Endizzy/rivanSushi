@@ -114,7 +114,7 @@ do_action('woocommerce_before_cart');
 							sprintf(
 								'<a role="button" href="%s" class="rivan-cart-item__remove-btn remove" aria-label="%s" data-product_id="%s" data-product_sku="%s"><span aria-hidden="true">×</span></a>',
 								esc_url(wc_get_cart_remove_url($cart_item_key)),
-								esc_attr(sprintf(__('Remove %s from cart', 'woocommerce'), wp_strip_all_tags($product_name))),
+								esc_attr(sprintf(t('cart_remove'), wp_strip_all_tags($product_name))),
 								esc_attr((string) $product_id),
 								esc_attr($_product->get_sku())
 							),

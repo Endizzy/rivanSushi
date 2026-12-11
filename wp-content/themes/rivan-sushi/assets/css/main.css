@@ -343,10 +343,69 @@ ul {
 }
 
 .rivan-tool--account {
-  gap: 0.35rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-transform: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 3.6rem;
+  padding: 0.2rem 0.4rem 0.3rem;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--rivan-accent) 35%, var(--rivan-line));
+  background:
+    radial-gradient(circle at 50% 20%, rgba(226, 6, 19, 0.18), transparent 65%),
+    var(--rivan-surface);
+  color: var(--rivan-ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.rivan-tool--account .rivan-tool__icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--rivan-accent);
+  box-shadow: 0 0 0 3px rgba(226, 6, 19, 0.18);
+}
+
+.rivan-tool--account .rivan-tool__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.rivan-tool--account .rivan-tool__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--rivan-ink);
+}
+
+.rivan-tool--account:hover,
+.rivan-tool--account:focus-visible {
+  color: var(--rivan-ink);
+  border-color: color-mix(in srgb, var(--rivan-accent) 70%, var(--rivan-line));
+  background:
+    radial-gradient(circle at 50% 20%, rgba(226, 6, 19, 0.28), transparent 65%),
+    var(--rivan-bg-soft);
+  box-shadow: 0 8px 20px rgba(226, 6, 19, 0.18);
+  transform: translateY(-1px);
+}
+
+.rivan-tool--account:hover .rivan-tool__icon,
+.rivan-tool--account:focus-visible .rivan-tool__icon {
+  background: var(--rivan-accent-deep);
+  box-shadow: 0 0 0 3px rgba(226, 6, 19, 0.28);
+}
+
+.rivan-account[open] > .rivan-tool--account {
+  border-color: var(--rivan-accent);
+  box-shadow: 0 8px 20px rgba(226, 6, 19, 0.2);
 }
 
 .rivan-tool__chev {
@@ -697,9 +756,10 @@ html.rivan-nav-lock body {
 }
 
 .rivan-about {
-  text-align: center;
-  max-width: 46rem;
-  padding: 2rem 1rem 1rem;
+  text-align: left;
+  max-width: none;
+  width: 100%;
+  padding: 2rem 0 1rem;
 }
 
 .rivan-about h2 {
@@ -2216,6 +2276,77 @@ html.rivan-nav-lock body {
   box-shadow: 0 0 0 3px rgba(226, 6, 19, 0.18);
 }
 
+/* Password visibility toggle (WC styles are disabled via enqueue filter). */
+.woocommerce form .password-input {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+.woocommerce form .password-input input[type="password"],
+.woocommerce form .password-input input[type="text"] {
+  width: 100%;
+  padding-right: 2.85rem;
+}
+
+.woocommerce form .password-input input::-ms-reveal {
+  display: none;
+}
+
+.woocommerce form .show-password-input {
+  position: absolute;
+  top: 50%;
+  right: 0.7rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rivan-ink-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  appearance: none;
+  -webkit-appearance: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.woocommerce form .show-password-input:hover,
+.woocommerce form .show-password-input:focus-visible {
+  color: var(--rivan-ink);
+  background: color-mix(in srgb, var(--rivan-accent) 12%, transparent);
+  outline: none;
+}
+
+.woocommerce form .show-password-input::before {
+  content: "";
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a8a8a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+.woocommerce form .show-password-input.display-password::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a8a8a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94'/%3E%3Cpath d='M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19'/%3E%3Cpath d='M14.12 14.12a3 3 0 1 1-4.24-4.24'/%3E%3Cpath d='M1 1l22 22'/%3E%3C/svg%3E");
+}
+
+.woocommerce form .show-password-input:hover::before,
+.woocommerce form .show-password-input:focus-visible::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+.woocommerce form .show-password-input.display-password:hover::before,
+.woocommerce form .show-password-input.display-password:focus-visible::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94'/%3E%3Cpath d='M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19'/%3E%3Cpath d='M14.12 14.12a3 3 0 1 1-4.24-4.24'/%3E%3Cpath d='M1 1l22 22'/%3E%3C/svg%3E");
+}
+
 /* ===== Account / Auth ===== */
 .rivan-section--account {
   padding-top: 1.25rem;
@@ -3485,10 +3616,6 @@ body.rivan-modal-open {
     display: none;
   }
 
-  .rivan-tool--account {
-    font-size: 0.78rem;
-  }
-
   .rivan-lang__summary {
     padding: 0.3rem 0.55rem;
     font-size: 0.78rem;
@@ -3521,7 +3648,7 @@ body.rivan-modal-open {
 
 @media (max-width: 860px) {
   :root {
-    --header-h: 4rem;
+    --header-h: 4.35rem;
   }
 
   .rivan-header__inner {
@@ -3591,7 +3718,7 @@ body.rivan-modal-open {
 
 @media (max-width: 520px) {
   :root {
-    --header-h: 3.65rem;
+    --header-h: 4.1rem;
     --promo-h: 2rem;
   }
 
@@ -3613,6 +3740,25 @@ body.rivan-modal-open {
     gap: 0.15rem;
   }
 
+  .rivan-tool--account {
+    min-width: 3.15rem;
+    padding: 0.15rem 0.3rem 0.25rem;
+  }
+
+  .rivan-tool--account .rivan-tool__icon {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+
+  .rivan-tool--account .rivan-tool__icon svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .rivan-tool--account .rivan-tool__label {
+    font-size: 0.6rem;
+  }
+
   .rivan-nav-toggle {
     width: 2.25rem;
     height: 2.25rem;
@@ -3631,14 +3777,6 @@ body.rivan-modal-open {
   .rivan-cat-grid,
   .rivan-account-nav__list {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 380px) {
-  .rivan-tool--account .rivan-tool__label {
-    max-width: 3.5rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }
 

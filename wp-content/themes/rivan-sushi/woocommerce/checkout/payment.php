@@ -30,8 +30,8 @@ if (!wp_doing_ajax()) {
 					apply_filters(
 						'woocommerce_no_available_payment_methods_message',
 						WC()->customer->get_billing_country()
-							? esc_html__('Sorry, it seems that there are no available payment methods. Please contact us if you require assistance or wish to make alternate arrangements.', 'woocommerce')
-							: esc_html__('Please fill in your details above to see available payment methods.', 'woocommerce')
+							? t('payment_none_available')
+							: t('payment_fill_details')
 					),
 					'notice'
 				);

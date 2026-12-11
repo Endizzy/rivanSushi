@@ -115,15 +115,15 @@ body.home .rivan-hero__media img {
 }
 
 .rivan-home .rivan-section--products .rivan-container,
-.rivan-home .rivan-section--cats .rivan-container {
+.rivan-home .rivan-section--new .rivan-container {
   animation: rivan-home-rise 0.7s ease both;
 }
 
-.rivan-home .rivan-section--cats .rivan-container {
+.rivan-home .rivan-section--new .rivan-container {
   animation-delay: 0.08s;
 }
 
-.rivan-home .rivan-section--cats {
+.rivan-home .rivan-section--new {
   background:
     linear-gradient(180deg, transparent 0%, rgba(34, 34, 38, 0.55) 18%, rgba(34, 34, 38, 0.7) 82%, transparent 100%),
     repeating-linear-gradient(
@@ -138,99 +138,25 @@ body.home .rivan-hero__media img {
   padding-block: 2.35rem 2.9rem;
 }
 
-.rivan-home .rivan-cat-tile {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 20% 0%, rgba(226, 6, 19, 0.12), transparent 55%),
-    linear-gradient(165deg, var(--rivan-surface) 0%, var(--rivan-bg-soft) 100%);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
-  transition:
-    border-color 0.25s ease,
-    transform 0.28s ease,
-    box-shadow 0.28s ease,
-    color 0.2s ease;
-  animation: rivan-home-rise 0.55s ease both;
-}
-
-.rivan-home .rivan-cat-tile::before {
-  content: "";
-  position: absolute;
-  inset: auto -20% -40% auto;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(226, 6, 19, 0.16), transparent 68%);
-  pointer-events: none;
-  transition: transform 0.35s ease;
-}
-
-.rivan-home .rivan-cat-grid > li:nth-child(1) .rivan-cat-tile { animation-delay: 0.05s; }
-.rivan-home .rivan-cat-grid > li:nth-child(2) .rivan-cat-tile { animation-delay: 0.1s; }
-.rivan-home .rivan-cat-grid > li:nth-child(3) .rivan-cat-tile { animation-delay: 0.15s; }
-.rivan-home .rivan-cat-grid > li:nth-child(4) .rivan-cat-tile { animation-delay: 0.2s; }
-.rivan-home .rivan-cat-grid > li:nth-child(5) .rivan-cat-tile { animation-delay: 0.25s; }
-.rivan-home .rivan-cat-grid > li:nth-child(6) .rivan-cat-tile { animation-delay: 0.3s; }
-.rivan-home .rivan-cat-grid > li:nth-child(n + 7) .rivan-cat-tile { animation-delay: 0.35s; }
-
-.rivan-home .rivan-cat-tile:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.1);
-}
-
-.rivan-home .rivan-cat-tile:hover::before {
-  transform: scale(1.35) translate(-10%, -8%);
-}
-
-.rivan-home .rivan-cat-tile__media {
-  width: 3.1rem;
-  height: 3.1rem;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
-}
-
 .rivan-home .rivan-section--about {
-  padding: 1rem 0 3.25rem;
+  padding: 2rem 0 1.5rem;
 }
 
 .rivan-home .rivan-about {
   position: relative;
-  max-width: 52rem;
-  margin-inline: auto;
-  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 2.75rem);
-  border-radius: calc(var(--rivan-radius) + 6px);
-  background:
-    radial-gradient(ellipse 80% 70% at 10% 0%, rgba(226, 6, 19, 0.12), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(255, 255, 255, 0.08), transparent 50%),
-    linear-gradient(160deg, var(--rivan-surface) 0%, var(--rivan-bg-soft) 100%);
-  border: 1px solid color-mix(in srgb, var(--rivan-accent) 18%, var(--rivan-line));
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.07);
-  overflow: hidden;
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(1.75rem, 4vw, 3rem) 0;
+  text-align: left;
   animation: rivan-home-rise 0.75s ease both;
-  animation-delay: 0.12s;
+  animation-delay: 0.1s;
 }
 
-.rivan-home .rivan-about::before,
-.rivan-home .rivan-about::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.rivan-home .rivan-about::before {
-  width: 9rem;
-  height: 9rem;
-  top: -3rem;
-  right: -2.5rem;
-  background: radial-gradient(circle, rgba(226, 6, 19, 0.2), transparent 70%);
-}
-
-.rivan-home .rivan-about::after {
-  width: 7rem;
-  height: 7rem;
-  left: -2rem;
-  bottom: -2.5rem;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 70%);
+.rivan-home .rivan-about__intro {
+  max-width: min(40rem, 100%);
 }
 
 .rivan-home .rivan-about__mark {
@@ -243,21 +169,321 @@ body.home .rivan-hero__media img {
   color: var(--rivan-accent);
 }
 
-.rivan-home .rivan-about h2 {
+.rivan-home .rivan-about__intro h2 {
   position: relative;
-  z-index: 1;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.12;
-  margin-bottom: 0.95rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
 }
 
-.rivan-home .rivan-about p {
+.rivan-home .rivan-about__intro h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rivan-accent), transparent);
+}
+
+.rivan-home .rivan-about__lead {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--rivan-ink-muted);
+  font-size: clamp(1.02rem, 1.5vw, 1.14rem);
+  line-height: 1.7;
+}
+
+.rivan-home .rivan-about__pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  border-top: 1px solid var(--rivan-line);
+  border-bottom: 1px solid var(--rivan-line);
+}
+
+.rivan-home .rivan-about__pillar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.95rem;
+  align-items: start;
+  padding: 1.45rem 1.35rem 1.55rem;
+  border-right: 1px solid var(--rivan-line);
+  transition: background 0.25s ease;
+}
+
+.rivan-home .rivan-about__pillar:first-child {
+  padding-left: 0;
+}
+
+.rivan-home .rivan-about__pillar:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.rivan-home .rivan-about__pillar:hover {
+  background: color-mix(in srgb, var(--rivan-accent) 6%, transparent);
+}
+
+.rivan-home .rivan-about__pillar-icon {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  color: var(--rivan-accent);
+  border: 1px solid color-mix(in srgb, var(--rivan-accent) 35%, var(--rivan-line));
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(226, 6, 19, 0.18), transparent 70%),
+    var(--rivan-bg-soft);
+}
+
+.rivan-home .rivan-about__pillar h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.rivan-home .rivan-about__pillar p {
+  margin: 0;
+  color: var(--rivan-ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.rivan-home .rivan-about__why {
+  display: grid;
+  gap: 1.1rem;
+  width: 100%;
+  max-width: none;
+}
+
+.rivan-home .rivan-about__why h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+}
+
+.rivan-home .rivan-about__reasons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  width: 100%;
+}
+
+.rivan-home .rivan-about__reasons li {
   position: relative;
-  z-index: 1;
-  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
-  max-width: 38ch;
-  margin-inline: auto;
-  line-height: 1.65;
+  height: 100%;
+  padding: 0.85rem 0 0.85rem 1.55rem;
+  color: var(--rivan-ink-muted);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.rivan-home .rivan-about__reasons li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.25rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--rivan-accent);
+  box-shadow: 0 0 0 4px rgba(226, 6, 19, 0.15);
+}
+
+.rivan-home .rivan-section--contacts {
+  padding: 2.5rem 0 3.5rem;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(34, 34, 38, 0.45) 12%, rgba(34, 34, 38, 0.55) 88%, transparent 100%);
+  border-top: 1px solid color-mix(in srgb, var(--rivan-line) 70%, transparent);
+}
+
+.rivan-home .rivan-contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: stretch;
+  animation: rivan-home-rise 0.75s ease both;
+  animation-delay: 0.14s;
+}
+
+.rivan-home .rivan-contacts__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.rivan-home .rivan-contacts__lead {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--rivan-ink-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.rivan-home .rivan-contacts__list {
+  display: grid;
+  gap: 1rem;
+}
+
+.rivan-home .rivan-contacts__list li {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rivan-line);
+}
+
+.rivan-home .rivan-contacts__list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rivan-home .rivan-contacts__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rivan-accent);
+}
+
+.rivan-home .rivan-contacts__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--rivan-ink);
+}
+
+a.rivan-contacts__value {
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+a.rivan-contacts__value:hover {
+  color: var(--rivan-accent);
+}
+
+.rivan-home .rivan-contacts__hours h3 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.rivan-home .rivan-contacts__schedule {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.rivan-home .rivan-contacts__schedule > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--rivan-line) 75%, transparent);
+}
+
+.rivan-home .rivan-contacts__schedule > div:last-child {
+  border-bottom: 0;
+}
+
+.rivan-home .rivan-contacts__schedule dt {
+  margin: 0;
+  color: var(--rivan-ink-muted);
+  font-size: 0.92rem;
+}
+
+.rivan-home .rivan-contacts__schedule dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+
+.rivan-home .rivan-contacts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.rivan-home .rivan-contacts__actions .rivan-btn {
+  margin-top: 0;
+}
+
+.rivan-home .rivan-contacts__actions .rivan-btn--ghost:hover {
+  color: var(--rivan-accent);
+}
+
+.rivan-home .rivan-contacts__map {
+  position: relative;
+  min-height: 22rem;
+  border-radius: var(--rivan-radius);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--rivan-accent) 22%, var(--rivan-line));
+  background: var(--rivan-bg-soft);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.rivan-home .rivan-contacts__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+  border: 0;
+  filter: grayscale(0.35) contrast(1.05) saturate(0.85);
+  transition: filter 0.35s ease;
+}
+
+.rivan-home .rivan-contacts__map:hover iframe {
+  filter: grayscale(0.1) contrast(1.05) saturate(1);
+}
+
+.rivan-home .rivan-contacts__directions {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rivan-bg) 88%, transparent);
+  border: 1px solid var(--rivan-line);
+  backdrop-filter: blur(10px);
+  color: var(--rivan-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.rivan-home .rivan-contacts__directions::after {
+  content: "↗";
+  font-size: 0.85em;
+}
+
+.rivan-home .rivan-contacts__directions:hover {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--rivan-accent) 55%, var(--rivan-line));
+  transform: translateY(-2px);
 }
 
 .rivan-home .rivan-products > li.product,
@@ -284,23 +510,84 @@ body.home .rivan-hero__media img {
 
 @media (prefers-reduced-motion: reduce) {
   .rivan-home .rivan-section--products .rivan-container,
-  .rivan-home .rivan-section--cats .rivan-container,
-  .rivan-home .rivan-cat-tile,
-  .rivan-home .rivan-about {
+  .rivan-home .rivan-section--new .rivan-container,
+  .rivan-home .rivan-about,
+  .rivan-home .rivan-contacts {
     animation: none;
+  }
+
+  .rivan-home .rivan-contacts__map iframe,
+  .rivan-home .rivan-contacts__directions {
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .rivan-home .rivan-about__pillars,
+  .rivan-home .rivan-about__reasons {
+    grid-template-columns: 1fr;
+  }
+
+  .rivan-home .rivan-about__pillar {
+    border-right: 0;
+    border-bottom: 1px solid var(--rivan-line);
+    padding-inline: 0;
+  }
+
+  .rivan-home .rivan-about__pillar:last-child {
+    border-bottom: 0;
+  }
+
+  .rivan-home .rivan-about__reasons li {
+    border-bottom: 1px solid color-mix(in srgb, var(--rivan-line) 80%, transparent);
+  }
+
+  .rivan-home .rivan-about__reasons li:last-child {
+    border-bottom: 0;
+  }
+
+  .rivan-home .rivan-contacts {
+    grid-template-columns: 1fr;
+  }
+
+  .rivan-home .rivan-contacts__map {
+    min-height: 18rem;
+    order: -1;
+  }
+
+  .rivan-home .rivan-contacts__map iframe {
+    min-height: 18rem;
   }
 }
 
 @media (max-width: 720px) {
-  .rivan-home .rivan-section--cats {
+  .rivan-home .rivan-section--new {
     padding-block: 1.75rem 2.1rem;
   }
 
-  .rivan-home .rivan-about {
+  .rivan-home .rivan-section--about {
+    padding-top: 1.25rem;
+  }
+
+  .rivan-home .rivan-section--contacts {
+    padding: 2rem 0 2.75rem;
+  }
+
+  .rivan-home .rivan-contacts__schedule > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .rivan-home .rivan-contacts__schedule dd {
     text-align: left;
   }
 
-  .rivan-home .rivan-about p {
-    margin-inline: 0;
+  .rivan-home .rivan-contacts__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rivan-home .rivan-contacts__actions .rivan-btn {
+    width: 100%;
   }
 }
