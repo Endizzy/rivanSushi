@@ -72,30 +72,7 @@ function get_payload(int $product_id): ?array {
 		?: wp_get_attachment_image_url($product->get_image_id(), 'large')
 		?: wc_placeholder_img_src('large');
 
-	$variations = [];
-	if ($product->is_type('variable')) {
-		foreach ($product->get_available_variations() as $variation) {
-			$vid = (int) $variation['variation_id'];
-			$vproduct = wc_get_product($vid);
-			if (!$vproduct) {
-				continue;
-			}
-			$label_parts = [];
-			foreach ($variation['attributes'] as $value) {
-				if ($value !== '') {
-					$label_parts[] = (string) $value;
-				}
-			}
-			$variations[] = [
-				'id'          => $vid,
-				'label'       => $label_parts ? implode(' · ', $label_parts) : $vproduct->get_name(),
-				'price_html'  => $vproduct->get_price_html(),
-				'price'       => (float) $vproduct->get_price(),
-				'is_in_stock' => $vproduct->is_in_stock(),
-				'max_qty'     => $vproduct->get_max_purchase_quantity(),
-			];
-		}
-	}
+	$variations = variation_choices($product);
 
 	return [
 		'id'             => $product_id,
@@ -117,11 +94,128 @@ function get_payload(int $product_id): ?array {
 		'labels'         => [
 			'composition' => \Rivan\I18n\t('product_composition'),
 			'choose'      => \Rivan\I18n\t('product_choose_portion'),
+			'best'        => \Rivan\I18n\t('portion_best'),
 			'add'         => \Rivan\I18n\t('add_to_cart'),
 			'close'       => \Rivan\I18n\t('close'),
 			'qty'         => \Rivan\I18n\t('quantity'),
 		],
 	];
+}
+
+/**
+ * Portion options for a variable product (8 / 16 pieces, etc.).
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function variation_choices(\WC_Product $product): array {
+	static $cache = [];
+
+	$product_id = $product->get_id();
+	if (isset($cache[$product_id])) {
+		return $cache[$product_id];
+	}
+
+	if (!$product->is_type('variable')) {
+		$cache[$product_id] = [];
+		return [];
+	}
+
+	$rows = [];
+	foreach ($product->get_children() as $child_id) {
+		$variation = wc_get_product((int) $child_id);
+		if (!$variation instanceof \WC_Product_Variation || !$variation->variation_is_visible()) {
+			continue;
+		}
+
+		$label = variation_label($variation);
+		$pieces = 0;
+		if (preg_match('/(\d+)/', $label, $match)) {
+			$pieces = (int) $match[1];
+		}
+
+		$rows[] = [
+			'id'          => $variation->get_id(),
+			'label'       => $label,
+			'price_html'  => $variation->get_price_html(),
+			'price'       => (float) $variation->get_price(),
+			'pieces'      => $pieces,
+			'is_in_stock' => $variation->is_in_stock(),
+			'max_qty'     => $variation->get_max_purchase_quantity(),
+			'best'        => false,
+			'selected'    => false,
+		];
+	}
+
+	usort($rows, static function (array $a, array $b): int {
+		$by_pieces = ($b['pieces'] <=> $a['pieces']);
+		if ($by_pieces !== 0) {
+			return $by_pieces;
+		}
+		return $a['price'] <=> $b['price'];
+	});
+
+	$best_index = null;
+	$best_unit  = null;
+	foreach ($rows as $index => $row) {
+		if (!$row['is_in_stock'] || $row['pieces'] < 1 || $row['price'] <= 0) {
+			continue;
+		}
+		$unit = $row['price'] / $row['pieces'];
+		if ($best_unit === null || $unit < $best_unit - 0.0001) {
+			$best_unit  = $unit;
+			$best_index = $index;
+		}
+	}
+
+	$priced = 0;
+	foreach ($rows as $row) {
+		if ($row['pieces'] > 0 && $row['price'] > 0) {
+			$priced++;
+		}
+	}
+	if ($best_index !== null && $priced > 1) {
+		$rows[$best_index]['best'] = true;
+	}
+
+	$selected = $best_index;
+	if ($selected === null) {
+		foreach ($rows as $index => $row) {
+			if ($row['is_in_stock']) {
+				$selected = $index;
+				break;
+			}
+		}
+	}
+	if ($selected !== null && isset($rows[$selected])) {
+		$rows[$selected]['selected'] = true;
+	}
+
+	$cache[$product_id] = $rows;
+	return $rows;
+}
+
+function variation_label(\WC_Product_Variation $variation): string {
+	$parts = [];
+	foreach ($variation->get_variation_attributes() as $key => $value) {
+		$value = (string) $value;
+		if ($value === '') {
+			continue;
+		}
+		$taxonomy = str_replace('attribute_', '', (string) $key);
+		if (taxonomy_exists($taxonomy)) {
+			$term = get_term_by('slug', $value, $taxonomy);
+			$parts[] = ($term instanceof \WP_Term) ? $term->name : $value;
+		} else {
+			$parts[] = $value;
+		}
+	}
+
+	$label = trim($parts ? implode(' · ', $parts) : $variation->get_name());
+	if (preg_match('/^\d+$/', $label)) {
+		$label .= ' ' . \Rivan\I18n\t('portion_pcs');
+	}
+
+	return $label;
 }
 
 function ajax_product(): void {

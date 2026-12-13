@@ -300,6 +300,131 @@
     true
   );
 
+  // Cart page: auto-update totals when quantity changes (no Update cart button).
+  (() => {
+    const form = document.querySelector("form.woocommerce-cart-form");
+    if (!form || !window.rivanTheme?.ajaxUrl) return;
+
+    const nonceInput = form.querySelector('[name="woocommerce-cart-nonce"]');
+    let timer = 0;
+    let requestId = 0;
+
+    const cartItemKeyFromInput = (input) => {
+      const match = String(input?.name || "").match(/^cart\[(.+)\]\[qty\]$/);
+      return match ? match[1] : "";
+    };
+
+    const applyFragments = (fragments) => {
+      if (!fragments || typeof fragments !== "object") return;
+      Object.keys(fragments).forEach((selector) => {
+        document.querySelectorAll(selector).forEach((el) => {
+          const wrap = document.createElement("div");
+          wrap.innerHTML = fragments[selector];
+          const next = wrap.firstElementChild;
+          if (next) el.replaceWith(next);
+        });
+      });
+    };
+
+    const updateCartQty = async (input) => {
+      const cartItemKey = cartItemKeyFromInput(input);
+      if (!cartItemKey || !nonceInput) return;
+
+      const row = input.closest(".rivan-cart-item, .cart_item");
+      const cartRoot = document.querySelector(".rivan-cart");
+      const thisRequest = ++requestId;
+
+      row?.classList.add("is-updating");
+      cartRoot?.classList.add("is-updating");
+
+      const body = new FormData();
+      body.append("action", "rivan_update_cart_qty");
+      body.append("woocommerce-cart-nonce", nonceInput.value);
+      body.append("cart_item_key", cartItemKey);
+      body.append("quantity", String(input.value));
+
+      try {
+        const res = await fetch(window.rivanTheme.ajaxUrl, {
+          method: "POST",
+          credentials: "same-origin",
+          body,
+        });
+        const json = await res.json();
+        if (thisRequest !== requestId) return;
+
+        if (!json?.success || !json.data) {
+          throw new Error("update_failed");
+        }
+
+        const data = json.data;
+
+        if (data.is_empty) {
+          window.location.reload();
+          return;
+        }
+
+        if (data.removed) {
+          row?.remove();
+        } else if (data.items?.[cartItemKey] && row) {
+          const totalEl = row.querySelector(".rivan-cart-item__total");
+          if (totalEl) totalEl.innerHTML = data.items[cartItemKey].subtotal;
+          input.value = String(data.items[cartItemKey].quantity);
+        }
+
+        Object.entries(data.items || {}).forEach(([key, item]) => {
+          const otherInput = form.querySelector(`input[name="cart[${key}][qty]"]`);
+          const otherRow = otherInput?.closest(".rivan-cart-item, .cart_item");
+          const totalEl = otherRow?.querySelector(".rivan-cart-item__total");
+          if (totalEl && item?.subtotal) totalEl.innerHTML = item.subtotal;
+        });
+
+        if (data.cart_totals_html) {
+          const totals = document.querySelector(".cart_totals, .rivan-cart-totals");
+          if (totals) {
+            const wrap = document.createElement("div");
+            wrap.innerHTML = data.cart_totals_html;
+            const next = wrap.firstElementChild;
+            if (next) totals.replaceWith(next);
+          }
+        }
+
+        if (data.cart_count_html) {
+          document.querySelectorAll(".rivan-cart-count").forEach((el) => {
+            const wrap = document.createElement("div");
+            wrap.innerHTML = data.cart_count_html;
+            const next = wrap.firstElementChild;
+            if (next) el.replaceWith(next);
+          });
+        }
+
+        applyFragments(data.fragments);
+        document.body.dispatchEvent(new Event("updated_wc_div"));
+        document.body.dispatchEvent(new CustomEvent("rivan_cart_updated", { detail: data }));
+      } catch (_err) {
+        if (thisRequest === requestId) {
+          window.location.reload();
+        }
+      } finally {
+        if (thisRequest === requestId) {
+          row?.classList.remove("is-updating");
+          cartRoot?.classList.remove("is-updating");
+        }
+      }
+    };
+
+    const scheduleUpdate = (input) => {
+      if (!cartItemKeyFromInput(input)) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => updateCartQty(input), 280);
+    };
+
+    form.addEventListener("change", (event) => {
+      const input = event.target;
+      if (!input?.matches?.("input.qty, .rivan-qty input")) return;
+      scheduleUpdate(input);
+    });
+  })();
+
   // Toast notifications (cart / success / error).
   const ensureToastHost = () => {
     let host = document.querySelector("[data-rivan-toast-host]");

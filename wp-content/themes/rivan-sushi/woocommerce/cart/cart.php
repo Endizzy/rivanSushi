@@ -141,12 +141,9 @@ do_action('woocommerce_before_cart');
 					</div>
 				<?php endif; ?>
 
-				<button type="submit" class="rivan-btn rivan-btn--cart button" name="update_cart" value="<?php echo esc_attr(t('update_cart')); ?>">
-					<?php echo esc_html(t('update_cart')); ?>
-				</button>
-
 				<?php do_action('woocommerce_cart_actions'); ?>
 				<?php wp_nonce_field('woocommerce-cart', 'woocommerce-cart-nonce'); ?>
+				<input type="hidden" name="update_cart" value="1" />
 			</div>
 
 			<?php do_action('woocommerce_after_cart_contents'); ?>

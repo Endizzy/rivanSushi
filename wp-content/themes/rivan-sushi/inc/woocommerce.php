@@ -30,12 +30,15 @@ function bootstrap(): void {
 	add_action('woocommerce_before_shop_loop_item_title', __NAMESPACE__ . '\\loop_badge', 5);
 	add_action('woocommerce_before_shop_loop_item_title', __NAMESPACE__ . '\\loop_thumbnail', 10);
 	add_action('woocommerce_shop_loop_item_title', __NAMESPACE__ . '\\loop_title', 10);
-	add_action('woocommerce_after_shop_loop_item_title', __NAMESPACE__ . '\\loop_excerpt', 8);
 	add_action('woocommerce_after_shop_loop_item_title', __NAMESPACE__ . '\\loop_price', 10);
+	add_action('woocommerce_after_shop_loop_item', __NAMESPACE__ . '\\loop_portions', 8);
 	add_action('woocommerce_after_shop_loop_item', __NAMESPACE__ . '\\loop_add_to_cart', 10);
 
 	add_filter('woocommerce_add_to_cart_fragments', __NAMESPACE__ . '\\cart_count_fragment');
 	add_filter('the_title', __NAMESPACE__ . '\\filter_product_title', 10, 2);
+
+	add_action('wp_ajax_rivan_update_cart_qty', __NAMESPACE__ . '\\ajax_update_cart_qty');
+	add_action('wp_ajax_nopriv_rivan_update_cart_qty', __NAMESPACE__ . '\\ajax_update_cart_qty');
 
 	add_filter('woocommerce_product_tabs', __NAMESPACE__ . '\\product_tabs');
 	add_filter('woocommerce_output_related_products_args', static function (array $args): array {
@@ -182,33 +185,73 @@ function loop_title(): void {
 	);
 }
 
-function loop_excerpt(): void {
-	global $product;
-	if (!$product instanceof \WC_Product) {
-		return;
-	}
-
-	$text = \Rivan\I18n\product_text($product->get_id(), 'short_description');
-	$text = wp_strip_all_tags($text);
-	if ($text === '') {
-		return;
-	}
-
-	printf(
-		'<p class="rivan-card__excerpt">%s</p>',
-		esc_html(wp_trim_words($text, 18, '…'))
-	);
-}
-
 function loop_price(): void {
 	global $product;
-	if (!$product instanceof \WC_Product) {
+	if (!$product instanceof \WC_Product || $product->is_type('variable')) {
 		return;
 	}
 	echo '<div class="rivan-card__price">' . $product->get_price_html() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 
+function loop_portions(): void {
+	global $product;
+	if (!$product instanceof \WC_Product || !$product->is_type('variable')) {
+		return;
+	}
+
+	$choices = \Rivan\ProductModal\variation_choices($product);
+	if (!$choices) {
+		echo '<div class="rivan-card__price">' . $product->get_price_html() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		return;
+	}
+
+	echo '<div class="rivan-card__portions" role="group" aria-label="' . esc_attr(\Rivan\I18n\t('product_choose_portion')) . '">';
+	foreach ($choices as $choice) {
+		$classes = 'rivan-card__portion';
+		if (!empty($choice['selected'])) {
+			$classes .= ' is-active';
+		}
+		$badge = '';
+		if (!empty($choice['best'])) {
+			$badge = '<span class="rivan-card__portion-badge">' . esc_html(\Rivan\I18n\t('portion_best')) . '</span>';
+		}
+		printf(
+			'<button type="button" class="%s" data-variation-id="%d" aria-pressed="%s"%s><span class="rivan-card__portion-label">%s</span><span class="rivan-card__portion-meta">%s<strong>%s</strong></span></button>',
+			esc_attr($classes),
+			(int) $choice['id'],
+			!empty($choice['selected']) ? 'true' : 'false',
+			empty($choice['is_in_stock']) ? ' disabled' : '',
+			esc_html((string) $choice['label']),
+			$badge, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			wp_kses_post((string) $choice['price_html'])
+		);
+	}
+	echo '</div>';
+}
+
 function loop_add_to_cart(): void {
+	global $product;
+	if (!$product instanceof \WC_Product) {
+		return;
+	}
+
+	if ($product->is_type('variable')) {
+		$selected = 0;
+		foreach (\Rivan\ProductModal\variation_choices($product) as $choice) {
+			if (!empty($choice['selected'])) {
+				$selected = (int) $choice['id'];
+				break;
+			}
+		}
+		printf(
+			'<button type="button" class="button rivan-btn rivan-btn--cart rivan-card__add" data-product-id="%d" data-variation-id="%d">%s</button>',
+			$product->get_id(),
+			$selected,
+			esc_html(\Rivan\I18n\t('add_to_cart'))
+		);
+		return;
+	}
+
 	woocommerce_template_loop_add_to_cart([
 		'class' => 'button rivan-btn rivan-btn--cart product_type_simple add_to_cart_button ajax_add_to_cart',
 	]);
@@ -228,6 +271,77 @@ function cart_count_fragment(array $fragments): array {
 function cart_count_markup(): void {
 	$count = function_exists('WC') && WC()->cart ? (int) WC()->cart->get_cart_contents_count() : 0;
 	printf('<span class="rivan-cart-count">%d</span>', $count);
+}
+
+/**
+ * AJAX: update a cart line qty and return refreshed totals.
+ */
+function ajax_update_cart_qty(): void {
+	if (!check_ajax_referer('woocommerce-cart', 'woocommerce-cart-nonce', false)) {
+		wp_send_json_error(['message' => 'invalid_nonce'], 403);
+	}
+
+	if (!function_exists('WC') || !WC()->cart) {
+		wp_send_json_error(['message' => 'no_cart'], 400);
+	}
+
+	$cart_item_key = isset($_POST['cart_item_key']) ? wc_clean(wp_unslash((string) $_POST['cart_item_key'])) : '';
+	$quantity      = isset($_POST['quantity']) ? wc_stock_amount(wp_unslash((string) $_POST['quantity'])) : null;
+
+	if ($cart_item_key === '' || $quantity === null || !is_numeric($quantity)) {
+		wp_send_json_error(['message' => 'invalid_payload'], 400);
+	}
+
+	$cart_item = WC()->cart->get_cart_item($cart_item_key);
+	if (!$cart_item) {
+		wp_send_json_error(['message' => 'not_found'], 404);
+	}
+
+	$quantity = (float) $quantity;
+	if ($quantity < 0) {
+		$quantity = 0;
+	}
+
+	WC()->cart->set_quantity($cart_item_key, $quantity, true);
+
+	$removed = WC()->cart->get_cart_item($cart_item_key) === false;
+	$items   = [];
+
+	foreach (WC()->cart->get_cart() as $key => $item) {
+		$product = $item['data'] ?? null;
+		if (!$product instanceof \WC_Product) {
+			continue;
+		}
+
+		$items[$key] = [
+			'quantity' => (float) $item['quantity'],
+			'subtotal' => apply_filters(
+				'woocommerce_cart_item_subtotal',
+				WC()->cart->get_product_subtotal($product, (int) $item['quantity']),
+				$item,
+				$key
+			),
+		];
+	}
+
+	ob_start();
+	woocommerce_cart_totals();
+	$cart_totals_html = (string) ob_get_clean();
+
+	ob_start();
+	cart_count_markup();
+	$cart_count_html = (string) ob_get_clean();
+
+	wp_send_json_success([
+		'cart_item_key'    => $cart_item_key,
+		'removed'          => $removed,
+		'is_empty'         => WC()->cart->is_empty(),
+		'items'            => $items,
+		'cart_count'       => (int) WC()->cart->get_cart_contents_count(),
+		'cart_count_html'  => $cart_count_html,
+		'cart_totals_html' => $cart_totals_html,
+		'fragments'        => apply_filters('woocommerce_add_to_cart_fragments', []),
+	]);
 }
 
 /**

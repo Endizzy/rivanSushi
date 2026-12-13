@@ -102,7 +102,10 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rivan-modal__portion";
-      btn.innerHTML = `<span>${variation.label}</span><strong>${variation.price_html}</strong>`;
+      const best = variation.best
+        ? `<em class="rivan-modal__portion-badge">${product.labels?.best || ""}</em>`
+        : "";
+      btn.innerHTML = `<span>${variation.label}</span><span class="rivan-modal__portion-meta">${best}<strong>${variation.price_html}</strong></span>`;
       btn.disabled = !variation.is_in_stock;
       btn.addEventListener("click", () => {
         portionsList.querySelectorAll(".rivan-modal__portion").forEach((el) => el.classList.remove("is-active"));
@@ -266,7 +269,86 @@
     }
   };
 
+  const addVariationToCart = async (button, productId, variationId, productName) => {
+    if (!productId || !variationId || button.dataset.loading === "1") return;
+    button.dataset.loading = "1";
+    button.disabled = true;
+
+    const body = new FormData();
+    body.append("action", "rivan_modal_add_to_cart");
+    body.append("product_id", String(productId));
+    body.append("variation_id", String(variationId));
+    body.append("quantity", "1");
+
+    try {
+      const res = await fetch(window.rivanTheme.ajaxUrl, {
+        method: "POST",
+        credentials: "same-origin",
+        body,
+      });
+      const json = await res.json();
+      if (!json?.success) throw new Error(json?.data?.message || "Error");
+
+      document.querySelectorAll(".rivan-cart-count").forEach((el) => {
+        if (json.data.count_html) {
+          el.outerHTML = json.data.count_html;
+        } else {
+          el.textContent = String(json.data.cart_count ?? 0);
+        }
+      });
+
+      if (typeof window.rivanToast === "function") {
+        window.rivanToast({
+          title: json.data.message || window.rivanTheme.i18n?.added || "",
+          message: json.data.product_name || productName || "",
+          type: "success",
+        });
+      }
+    } catch (err) {
+      if (typeof window.rivanToast === "function") {
+        window.rivanToast({
+          title: err.message || "Error",
+          type: "error",
+        });
+      }
+    } finally {
+      button.dataset.loading = "0";
+      button.disabled = false;
+    }
+  };
+
   document.addEventListener("click", (event) => {
+    const portion = event.target.closest(".rivan-card__portion");
+    if (portion) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (portion.disabled) return;
+      const card = portion.closest(".rivan-card, .product");
+      card?.querySelectorAll(".rivan-card__portion").forEach((el) => {
+        const active = el === portion;
+        el.classList.toggle("is-active", active);
+        el.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      const add = card?.querySelector(".rivan-card__add");
+      if (add) add.dataset.variationId = portion.dataset.variationId || "";
+      return;
+    }
+
+    const cardAdd = event.target.closest(".rivan-card__add");
+    if (cardAdd) {
+      event.preventDefault();
+      event.stopPropagation();
+      const card = cardAdd.closest(".rivan-card, .product");
+      const name = card?.querySelector(".rivan-card__title, .woocommerce-loop-product__title")?.textContent?.trim() || "";
+      addVariationToCart(
+        cardAdd,
+        cardAdd.dataset.productId || card?.getAttribute("data-product-id"),
+        cardAdd.dataset.variationId,
+        name
+      );
+      return;
+    }
+
     const addLink = event.target.closest(".add_to_cart_button, .ajax_add_to_cart, .rivan-btn--cart");
     if (addLink && addLink.closest(".rivan-card, .product")) {
       return;
